@@ -32,3 +32,10 @@ Open http://localhost:3000. For hosting, import this repository in Vercel with N
 - `tests/`: Data integrity tests
 
 Priority labels reflect syllabus emphasis, not a measured exam probability. No comprehensive historical exam dataset was available. Local storage is per browser and origin; progress does not sync across devices. V-Model is supplementary.
+
+## Listen & focus accessibility
+
+- English read-aloud for questions, options, and revealed explanations; selectable installed voices, voice preview, repeat and stop controls, four reading speeds (0.85 default).
+- Optional focus mode presents one question at a time, with explicit previous/next navigation and no timer. Large text and high contrast are independent settings saved locally.
+- Speech uses the browser Web Speech API; voices, quality and availability vary by device. Remote voices may use the browser vendor's speech service. No separate paid TTS API is configured. Text remains available when speech is unsupported.
+- Design references: [W3C COGA](https://www.w3.org/TR/coga-usable/), [MDN SpeechSynthesis](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis). These features support accessibility but have not been validated with people living with dementia or against all WCAG criteria.
