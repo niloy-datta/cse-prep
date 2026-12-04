@@ -1,35 +1,34 @@
 # CSE Prep
 
-An exam-focused, browser-based academic MCQ practice website.
+Next.js App Router + strict TypeScript academic MCQ practice website. CSE 417 — Software Engineering & Design Pattern (SEDP).
 
-## CSE 417 — Software Engineering & Design Pattern (SEDP)
+## Features
 
-64 original practice MCQs, each with four choices, a correct answer and an explanation. Questions are ordered by study priority: P1 (25), P2 (29), P3 (10).
+- 64 original questions: 25 highest priority, 29 high priority, 10 supporting.
+- Subject/priority filters, search, randomized options, immediate explanations, incorrect-answer review and browser-local progress.
+- 20-question mock exam with 12 P1, 6 P2 and 2 P3 questions, score and explanations on submission.
+- Responsive interface. No database or credentials required.
 
-| Subject | Questions |
-|---|---:|
-| UML | 22 |
-| SOLID | 9 |
-| Design Patterns | 16 |
-| SDLC | 11 |
-| Software Engineering | 6 |
+## Development
 
-### Features
+Requires Node.js 20.9+.
 
-- Priority-ranked practice, topic search, subject and priority filters.
-- Shuffled answer choices, instant feedback and explanations.
-- Incorrect-answer review and browser-local progress.
-- 20-question mock test: 12 P1, 6 P2, 2 P3 questions with results after submission.
-- Responsive static HTML/CSS/JavaScript; no server or external dependencies required.
+```sh
+npm install
+npm run dev
+npm test
+npm run typecheck
+npm run build
+```
 
-### Priority methodology
+Open http://localhost:3000. For hosting, import this repository in Vercel with Next.js framework preset and main as production branch.
 
-P1 emphasizes the previously identified CSE 417 CT-2 syllabus and scenario-based questions (UML, SOLID, Singleton, Factory Method, Builder, Decorator, Strategy). P2 covers additional UML and pattern details plus SDLC. P3 covers supporting topics. V-Model is supplementary; Lecture 5 was not available and Lecture 7 is not included as a dedicated unit. Priorities are qualitative study recommendations, not empirical exam probabilities. No comprehensive historical exam dataset was available.
+## Source structure
 
-### Run locally
+- `app/`: Next.js routes, layout and styling
+- `components/quiz.tsx`: Interactive practice and mock exam
+- `lib/questions.ts`: Typed question helpers
+- `data/sedp.json`: Original question bank
+- `tests/`: Data integrity tests
 
-Open `index.html` in a modern browser, or serve the repository root with any static web server. GitHub Pages can also publish from `main` / root if enabled in repository settings. No live deployment is asserted.
-
-### Validation
-
-The question data was checked for unique IDs, four distinct choices, valid answer indices and descending priority order. Browser interaction tests have not yet been run.
+Priority labels reflect syllabus emphasis, not a measured exam probability. No comprehensive historical exam dataset was available. Local storage is per browser and origin; progress does not sync across devices. V-Model is supplementary.
