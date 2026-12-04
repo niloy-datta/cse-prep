@@ -16,11 +16,11 @@ self.onmessage=({data})=>{
  if(data.type!=="speak")return;
  latest=data.id;
  chain=chain.catch(()=>{}).then(async()=>{
-  const {id,text,voice}=data;if(id!==latest)return;
+  const {id,text,voice,speed}=data;if(id!==latest)return;
   try{
    const tts=await getModel();if(id!==latest)return;
    self.postMessage({type:"status",id,message:"Preparing natural speech…"});
-   const audio=await tts.generate(text,{voice:VOICES.has(voice)?voice:"af_heart"});
+   const audio=await tts.generate(text,{voice:VOICES.has(voice)?voice:"af_heart",speed:[0.65,0.85,1,1.15].includes(speed)?speed:0.85});
    if(id!==latest)return;
    const wav=await audio.toBlob().arrayBuffer();
    self.postMessage({type:"audio",id,wav},[wav]);
