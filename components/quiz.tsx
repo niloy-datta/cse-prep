@@ -11,7 +11,7 @@ function readPrefs():Preferences{try{const p=JSON.parse(localStorage.getItem(PRE
 function useSpeech(){
  const [available,setAvailable]=useState(false);const [voices,setVoices]=useState<SpeechSynthesisVoice[]>([]);const [status,setStatus]=useState("Ready to read aloud.");const [playing,setPlaying]=useState(false);
  const current=useRef<SpeechSynthesisUtterance|null>(null);
- const stop=useCallback(()=>{current.current=null;if(typeof window!=="undefined"&&"speechSynthesis" in window)window.speechSynthesis.cancel();setPlaying(false);setStatus("Ready to read aloud.");},[]);
+ const stop=useCallback(()=>{current.current=null;if(typeof window!=="undefined"&&"speechSynthesis" in window)window.speechSynthesis.cancel();setPlaying(false);setStatus(typeof window!=="undefined"&&"speechSynthesis" in window&&"SpeechSynthesisUtterance" in window?"Ready to read aloud.":"Read aloud is unavailable in this browser. All text is still shown.");},[]);
  useEffect(()=>{if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){setStatus("Read aloud is unavailable in this browser. All text is still shown.");return;}
  const synth=window.speechSynthesis;setAvailable(true);
  const refresh=()=>setVoices(synth.getVoices().filter(v=>v.lang.toLowerCase().startsWith("en")).sort((a,b)=>Number(/natural|neural|enhanced|premium/i.test(b.name))-Number(/natural|neural|enhanced|premium/i.test(a.name))||Number(b.localService)-Number(a.localService)||Number(b.default)-Number(a.default)));
