@@ -1,0 +1,962 @@
+[
+  {
+    "id": 1,
+    "subject": "UML",
+    "topic": "Sequence Diagram",
+    "priority": 3,
+    "question": "Which UML diagram emphasizes the chronological order of messages between objects?",
+    "choices": [
+      "Sequence diagram",
+      "Class diagram",
+      "Deployment diagram",
+      "Use case diagram"
+    ],
+    "answer": 0,
+    "explanation": "Sequence diagrams show interactions in time order, normally from top to bottom."
+  },
+  {
+    "id": 2,
+    "subject": "SOLID",
+    "topic": "ISP",
+    "priority": 3,
+    "question": "An interface forces StudentMember to implement teacher-only operations. Which principle is violated?",
+    "choices": [
+      "Interface Segregation Principle",
+      "Single Responsibility Principle",
+      "Open/Closed Principle",
+      "Dependency Inversion Principle"
+    ],
+    "answer": 0,
+    "explanation": "Clients should not depend on methods they do not need; split the interface."
+  },
+  {
+    "id": 3,
+    "subject": "Design Patterns",
+    "topic": "Decorator",
+    "priority": 3,
+    "question": "Which pattern adds responsibilities to an object dynamically by wrapping it?",
+    "choices": [
+      "Decorator",
+      "Strategy",
+      "Singleton",
+      "Builder"
+    ],
+    "answer": 0,
+    "explanation": "A decorator implements the component interface and delegates to a wrapped component."
+  },
+  {
+    "id": 4,
+    "subject": "UML",
+    "topic": "Sequence Diagram",
+    "priority": 3,
+    "question": "Which combined fragment represents mutually exclusive conditional outcomes?",
+    "choices": [
+      "alt",
+      "loop",
+      "par",
+      "opt"
+    ],
+    "answer": 0,
+    "explanation": "alt represents alternative guarded branches, such as success and failure."
+  },
+  {
+    "id": 5,
+    "subject": "SOLID",
+    "topic": "LSP",
+    "priority": 3,
+    "question": "A subclass throws UnsupportedOperationException for an operation required by its base type. Which principle is most directly violated?",
+    "choices": [
+      "Liskov Substitution Principle",
+      "Open/Closed Principle",
+      "Interface Segregation Principle",
+      "Dependency Inversion Principle"
+    ],
+    "answer": 0,
+    "explanation": "Subtypes must preserve the behavioral contract of their base type."
+  },
+  {
+    "id": 6,
+    "subject": "Design Patterns",
+    "topic": "Strategy",
+    "priority": 3,
+    "question": "A checkout chooses a payment algorithm at runtime without changing the checkout class. Which pattern fits?",
+    "choices": [
+      "Strategy",
+      "Decorator",
+      "Builder",
+      "Singleton"
+    ],
+    "answer": 0,
+    "explanation": "Strategy encapsulates interchangeable algorithms behind a common interface."
+  },
+  {
+    "id": 7,
+    "subject": "UML",
+    "topic": "Use Case",
+    "priority": 3,
+    "question": "Which use-case relationship represents required reusable behavior?",
+    "choices": [
+      "«include»",
+      "«extend»",
+      "Generalization",
+      "Association only"
+    ],
+    "answer": 0,
+    "explanation": "Include inserts the included use case's behavior into the including use case."
+  },
+  {
+    "id": 8,
+    "subject": "UML",
+    "topic": "Use Case",
+    "priority": 3,
+    "question": "Which use-case relationship adds optional behavior under a condition?",
+    "choices": [
+      "«extend»",
+      "«include»",
+      "Composition",
+      "Realization"
+    ],
+    "answer": 0,
+    "explanation": "Extend adds behavior to a base use case at an extension point under a condition."
+  },
+  {
+    "id": 9,
+    "subject": "SOLID",
+    "topic": "OCP",
+    "priority": 3,
+    "question": "A shipping calculator must be edited every time a new shipping method is introduced. Which principle is most directly violated?",
+    "choices": [
+      "Open/Closed Principle",
+      "Liskov Substitution Principle",
+      "Interface Segregation Principle",
+      "Dependency Inversion Principle"
+    ],
+    "answer": 0,
+    "explanation": "OCP favors extending behavior without repeatedly modifying stable code."
+  },
+  {
+    "id": 10,
+    "subject": "Design Patterns",
+    "topic": "Singleton",
+    "priority": 3,
+    "question": "Which combination is typical of a Java Singleton?",
+    "choices": [
+      "Private constructor, static instance, public static accessor",
+      "Public constructor, local instance, private accessor",
+      "Abstract constructor and multiple instances",
+      "Public fields and no accessor"
+    ],
+    "answer": 0,
+    "explanation": "The private constructor controls creation and the static accessor returns the shared instance."
+  },
+  {
+    "id": 11,
+    "subject": "UML",
+    "topic": "Class Diagram",
+    "priority": 3,
+    "question": "Which symbol represents composition at the whole end of a UML association?",
+    "choices": [
+      "Filled diamond",
+      "Hollow diamond",
+      "Hollow triangle",
+      "Dashed arrow"
+    ],
+    "answer": 0,
+    "explanation": "Composition denotes strong whole-part ownership; the filled diamond is placed at the whole."
+  },
+  {
+    "id": 12,
+    "subject": "UML",
+    "topic": "Class Diagram",
+    "priority": 3,
+    "question": "Which symbol represents shared aggregation at the whole end?",
+    "choices": [
+      "Hollow diamond",
+      "Filled diamond",
+      "Filled triangle",
+      "Dashed line"
+    ],
+    "answer": 0,
+    "explanation": "Shared aggregation is represented using an unfilled diamond."
+  },
+  {
+    "id": 13,
+    "subject": "SOLID",
+    "topic": "SRP",
+    "priority": 3,
+    "question": "A StudentRecord class validates grades, saves records and sends SMS. Which principle is most directly at risk?",
+    "choices": [
+      "Single Responsibility Principle",
+      "Liskov Substitution Principle",
+      "Open/Closed Principle",
+      "Interface Segregation Principle"
+    ],
+    "answer": 0,
+    "explanation": "Independent reasons for change suggest separating validation, persistence and messaging."
+  },
+  {
+    "id": 14,
+    "subject": "SOLID",
+    "topic": "DIP",
+    "priority": 3,
+    "question": "A high-level ReportGenerator directly constructs a concrete MySQLRepository. What improves adherence to DIP?",
+    "choices": [
+      "Depend on a Repository abstraction injected into the generator",
+      "Move all database code into ReportGenerator",
+      "Make every method static",
+      "Add more concrete constructors"
+    ],
+    "answer": 0,
+    "explanation": "High-level and low-level modules should depend on abstractions."
+  },
+  {
+    "id": 15,
+    "subject": "Design Patterns",
+    "topic": "Factory Method",
+    "priority": 3,
+    "question": "Which pattern lets subclasses decide which product type to instantiate?",
+    "choices": [
+      "Factory Method",
+      "Builder",
+      "Decorator",
+      "Strategy"
+    ],
+    "answer": 0,
+    "explanation": "Factory Method defines a creation operation that subclasses can override."
+  },
+  {
+    "id": 16,
+    "subject": "Design Patterns",
+    "topic": "Builder",
+    "priority": 3,
+    "question": "Which pattern is most appropriate for constructing a complex object step by step with optional fields?",
+    "choices": [
+      "Builder",
+      "Singleton",
+      "Decorator",
+      "Strategy"
+    ],
+    "answer": 0,
+    "explanation": "Builder separates construction steps from the resulting representation."
+  },
+  {
+    "id": 17,
+    "subject": "Design Patterns",
+    "topic": "Categories",
+    "priority": 3,
+    "question": "Which pair contains only creational patterns?",
+    "choices": [
+      "Singleton and Builder",
+      "Decorator and Strategy",
+      "Strategy and Factory Method",
+      "Decorator and Singleton"
+    ],
+    "answer": 0,
+    "explanation": "Singleton, Factory Method and Builder are creational; Decorator is structural and Strategy behavioral."
+  },
+  {
+    "id": 18,
+    "subject": "Design Patterns",
+    "topic": "Decorator vs Strategy",
+    "priority": 3,
+    "question": "What best distinguishes Decorator from Strategy?",
+    "choices": [
+      "Decorator wraps and augments an object; Strategy swaps an algorithm",
+      "Both guarantee a single instance",
+      "Strategy always adds nested wrappers",
+      "Decorator chooses which subclass to instantiate"
+    ],
+    "answer": 0,
+    "explanation": "Decorator enhances behavior through wrapping; Strategy delegates an algorithm to an interchangeable object."
+  },
+  {
+    "id": 19,
+    "subject": "UML",
+    "topic": "Sequence Diagram",
+    "priority": 3,
+    "question": "What does a vertical dashed lifeline represent?",
+    "choices": [
+      "A participant's existence during an interaction",
+      "An inheritance hierarchy",
+      "A database table",
+      "A deployment node"
+    ],
+    "answer": 0,
+    "explanation": "A lifeline represents a participant in the interaction over time."
+  },
+  {
+    "id": 20,
+    "subject": "UML",
+    "topic": "Activity Diagram",
+    "priority": 3,
+    "question": "Which activity-diagram element splits execution into concurrent flows?",
+    "choices": [
+      "Fork node",
+      "Decision node",
+      "Merge node",
+      "Initial node"
+    ],
+    "answer": 0,
+    "explanation": "A fork starts concurrent flows; a join synchronizes them."
+  },
+  {
+    "id": 21,
+    "subject": "UML",
+    "topic": "Activity Diagram",
+    "priority": 3,
+    "question": "Which activity-diagram element selects one outgoing path using guards?",
+    "choices": [
+      "Decision node",
+      "Fork node",
+      "Join node",
+      "Final node"
+    ],
+    "answer": 0,
+    "explanation": "A decision chooses among alternatives according to guards."
+  },
+  {
+    "id": 22,
+    "subject": "Design Patterns",
+    "topic": "Singleton",
+    "priority": 3,
+    "question": "What distinguishes lazy initialization from eager initialization?",
+    "choices": [
+      "Lazy creates the instance when first requested",
+      "Lazy creates all objects at class loading",
+      "Eager requires a new instance each call",
+      "Eager prevents object creation"
+    ],
+    "answer": 0,
+    "explanation": "Lazy postpones creation until needed; eager creates the instance during initialization."
+  },
+  {
+    "id": 23,
+    "subject": "Design Patterns",
+    "topic": "Decorator",
+    "priority": 3,
+    "question": "A burger costs 150, cheese adds 30 and chicken adds 70. What total should stacked decorators return?",
+    "choices": [
+      "250",
+      "180",
+      "220",
+      "150"
+    ],
+    "answer": 0,
+    "explanation": "Each decorator delegates to its wrapped component and adds its own price: 150 + 30 + 70."
+  },
+  {
+    "id": 24,
+    "subject": "SOLID",
+    "topic": "OCP",
+    "priority": 3,
+    "question": "Adding new toppings through separate decorator classes without modifying the burger class primarily illustrates which principle?",
+    "choices": [
+      "Open/Closed Principle",
+      "Interface Segregation Principle",
+      "Liskov Substitution Principle",
+      "Single Responsibility Principle"
+    ],
+    "answer": 0,
+    "explanation": "The behavior is extended using new classes rather than modifying the existing component."
+  },
+  {
+    "id": 25,
+    "subject": "UML",
+    "topic": "Diagram Types",
+    "priority": 3,
+    "question": "Which of these is a structural UML diagram?",
+    "choices": [
+      "Class diagram",
+      "Activity diagram",
+      "Sequence diagram",
+      "Use case diagram"
+    ],
+    "answer": 0,
+    "explanation": "Class and deployment diagrams are structural; the other choices are behavioral."
+  },
+  {
+    "id": 26,
+    "subject": "UML",
+    "topic": "Deployment Diagram",
+    "priority": 2,
+    "question": "Which diagram depicts runtime nodes and deployed software artifacts?",
+    "choices": [
+      "Deployment diagram",
+      "Activity diagram",
+      "Use case diagram",
+      "Sequence diagram"
+    ],
+    "answer": 0,
+    "explanation": "Deployment diagrams model the physical or virtual execution environment and artifacts."
+  },
+  {
+    "id": 27,
+    "subject": "UML",
+    "topic": "Class Diagram",
+    "priority": 2,
+    "question": "What does the UML visibility symbol '-' mean?",
+    "choices": [
+      "Private",
+      "Public",
+      "Protected",
+      "Package"
+    ],
+    "answer": 0,
+    "explanation": "UML uses + public, - private, # protected and ~ package."
+  },
+  {
+    "id": 28,
+    "subject": "UML",
+    "topic": "Class Diagram",
+    "priority": 2,
+    "question": "A solid line with a hollow triangular arrowhead pointing to a superclass represents what?",
+    "choices": [
+      "Generalization",
+      "Composition",
+      "Dependency",
+      "Aggregation"
+    ],
+    "answer": 0,
+    "explanation": "Generalization represents an inheritance relationship directed toward the more general classifier."
+  },
+  {
+    "id": 29,
+    "subject": "UML",
+    "topic": "Class Diagram",
+    "priority": 2,
+    "question": "What does multiplicity 0..* mean?",
+    "choices": [
+      "Zero or more",
+      "Exactly one",
+      "One or more",
+      "Exactly zero"
+    ],
+    "answer": 0,
+    "explanation": "The lower bound is zero and the upper bound is unlimited."
+  },
+  {
+    "id": 30,
+    "subject": "UML",
+    "topic": "Class Diagram",
+    "priority": 2,
+    "question": "A dashed line with a hollow triangular arrowhead pointing at an interface represents what?",
+    "choices": [
+      "Realization",
+      "Composition",
+      "Aggregation",
+      "Association"
+    ],
+    "answer": 0,
+    "explanation": "Realization commonly models a class implementing an interface."
+  },
+  {
+    "id": 31,
+    "subject": "UML",
+    "topic": "Use Case",
+    "priority": 2,
+    "question": "What does an actor in a use-case diagram represent?",
+    "choices": [
+      "An external role interacting with the system",
+      "Only a human employee",
+      "A private class attribute",
+      "A database row"
+    ],
+    "answer": 0,
+    "explanation": "Actors can be people, devices or external systems acting in a role."
+  },
+  {
+    "id": 32,
+    "subject": "UML",
+    "topic": "Activity Diagram",
+    "priority": 2,
+    "question": "Which node combines alternative flows without synchronizing parallel execution?",
+    "choices": [
+      "Merge node",
+      "Join node",
+      "Fork node",
+      "Decision node"
+    ],
+    "answer": 0,
+    "explanation": "A merge reunites alternatives; a join synchronizes concurrent flows."
+  },
+  {
+    "id": 33,
+    "subject": "UML",
+    "topic": "Activity Diagram",
+    "priority": 2,
+    "question": "What symbol typically represents an initial activity node?",
+    "choices": [
+      "Filled black circle",
+      "Hollow diamond",
+      "Bullseye",
+      "Hollow triangle"
+    ],
+    "answer": 0,
+    "explanation": "An initial node is a solid circle; an activity final node looks like a bullseye."
+  },
+  {
+    "id": 34,
+    "subject": "UML",
+    "topic": "Sequence Diagram",
+    "priority": 2,
+    "question": "Which combined fragment repeats an interaction?",
+    "choices": [
+      "loop",
+      "alt",
+      "opt",
+      "break"
+    ],
+    "answer": 0,
+    "explanation": "loop represents repeated behavior subject to its guard or iteration bounds."
+  },
+  {
+    "id": 35,
+    "subject": "UML",
+    "topic": "Sequence Diagram",
+    "priority": 2,
+    "question": "Which fragment represents a single optional interaction?",
+    "choices": [
+      "opt",
+      "alt",
+      "par",
+      "loop"
+    ],
+    "answer": 0,
+    "explanation": "opt has one conditional operand and executes it when the guard is true."
+  },
+  {
+    "id": 36,
+    "subject": "UML",
+    "topic": "Sequence Diagram",
+    "priority": 2,
+    "question": "A dashed arrow in a sequence diagram commonly denotes which message?",
+    "choices": [
+      "Reply message",
+      "Synchronous call",
+      "Object creation always",
+      "Inheritance"
+    ],
+    "answer": 0,
+    "explanation": "A dashed message arrow commonly represents a reply to a call."
+  },
+  {
+    "id": 37,
+    "subject": "UML",
+    "topic": "Interaction",
+    "priority": 2,
+    "question": "Which UML interaction diagram emphasizes links between participants and numbered messages?",
+    "choices": [
+      "Communication diagram",
+      "Deployment diagram",
+      "Class diagram",
+      "Activity diagram"
+    ],
+    "answer": 0,
+    "explanation": "Communication diagrams, formerly collaboration diagrams, emphasize participant links and message ordering."
+  },
+  {
+    "id": 38,
+    "subject": "Design Patterns",
+    "topic": "Strategy",
+    "priority": 2,
+    "question": "In Strategy, what does the Context normally hold?",
+    "choices": [
+      "A reference to a Strategy abstraction",
+      "A mandatory static singleton instance",
+      "A list of unrelated decorators only",
+      "A private superclass constructor"
+    ],
+    "answer": 0,
+    "explanation": "The context delegates algorithmic work to the chosen strategy."
+  },
+  {
+    "id": 39,
+    "subject": "Design Patterns",
+    "topic": "Factory Method",
+    "priority": 2,
+    "question": "What does Factory Method primarily separate from client use?",
+    "choices": [
+      "Concrete product creation",
+      "Runtime algorithm selection",
+      "Object wrapping",
+      "Thread synchronization"
+    ],
+    "answer": 0,
+    "explanation": "Clients can depend on a product abstraction while a factory method handles creation."
+  },
+  {
+    "id": 40,
+    "subject": "Design Patterns",
+    "topic": "Categories",
+    "priority": 2,
+    "question": "Decorator belongs to which GoF pattern category?",
+    "choices": [
+      "Structural",
+      "Creational",
+      "Behavioral",
+      "Concurrency"
+    ],
+    "answer": 0,
+    "explanation": "Decorator composes objects to extend responsibilities."
+  },
+  {
+    "id": 41,
+    "subject": "Design Patterns",
+    "topic": "Categories",
+    "priority": 2,
+    "question": "Strategy belongs to which GoF pattern category?",
+    "choices": [
+      "Behavioral",
+      "Structural",
+      "Creational",
+      "Deployment"
+    ],
+    "answer": 0,
+    "explanation": "Strategy is concerned with interchangeable behavior."
+  },
+  {
+    "id": 42,
+    "subject": "Design Patterns",
+    "topic": "Singleton",
+    "priority": 2,
+    "question": "In Java double-checked locking, why should the shared instance field be volatile?",
+    "choices": [
+      "To ensure safe publication and visibility",
+      "To permit unlimited instances",
+      "To remove the need for a constructor",
+      "To make every operation atomic"
+    ],
+    "answer": 0,
+    "explanation": "volatile prevents unsafe publication caused by visibility and ordering issues; locking is still used for creation."
+  },
+  {
+    "id": 43,
+    "subject": "Design Patterns",
+    "topic": "Builder",
+    "priority": 2,
+    "question": "What is the primary role of a build() method in a typical fluent Java Builder?",
+    "choices": [
+      "Create the completed product from accumulated configuration",
+      "Change a strategy at runtime",
+      "Return every existing singleton",
+      "Wrap the existing component recursively"
+    ],
+    "answer": 0,
+    "explanation": "build() constructs the final object using the builder's accumulated values."
+  },
+  {
+    "id": 44,
+    "subject": "Design Patterns",
+    "topic": "Decorator",
+    "priority": 2,
+    "question": "Why should a concrete decorator implement the same component interface as the wrapped object?",
+    "choices": [
+      "So clients can use wrapped and unwrapped objects uniformly",
+      "So decorators cannot be stacked",
+      "So it must inherit all implementation",
+      "So a singleton is enforced"
+    ],
+    "answer": 0,
+    "explanation": "A shared interface enables transparent composition and stacking."
+  },
+  {
+    "id": 45,
+    "subject": "SOLID",
+    "topic": "DIP",
+    "priority": 2,
+    "question": "Which statement about dependency injection and DIP is accurate?",
+    "choices": [
+      "Dependency injection can help implement DIP but is not identical to it",
+      "DIP requires all methods to be static",
+      "DIP forbids interfaces",
+      "Dependency injection always guarantees every SOLID principle"
+    ],
+    "answer": 0,
+    "explanation": "DIP describes dependency direction; injection is one technique for supplying dependencies."
+  },
+  {
+    "id": 46,
+    "subject": "SOLID",
+    "topic": "LSP",
+    "priority": 2,
+    "question": "A subtype strengthens the precondition required by a base method. What is the main concern?",
+    "choices": [
+      "Clients valid for the base type may fail with the subtype",
+      "The subtype necessarily becomes a singleton",
+      "The method becomes private",
+      "The interface automatically gets smaller"
+    ],
+    "answer": 0,
+    "explanation": "A subtype must not reject valid inputs that the base contract accepts."
+  },
+  {
+    "id": 47,
+    "subject": "SOLID",
+    "topic": "SRP",
+    "priority": 2,
+    "question": "Which statement best describes SRP?",
+    "choices": [
+      "A module should have one reason to change",
+      "A class must contain exactly one method",
+      "A class must have no dependencies",
+      "A class must never be modified"
+    ],
+    "answer": 0,
+    "explanation": "SRP concerns cohesive responsibility and reasons for change, not method count."
+  },
+  {
+    "id": 48,
+    "subject": "SDLC",
+    "topic": "Waterfall",
+    "priority": 2,
+    "question": "Which process model is best associated with sequential phases and relatively stable requirements?",
+    "choices": [
+      "Waterfall",
+      "Scrum",
+      "Prototyping",
+      "Evolutionary development"
+    ],
+    "answer": 0,
+    "explanation": "Traditional waterfall progresses through defined phases and works best when requirements are stable."
+  },
+  {
+    "id": 49,
+    "subject": "SDLC",
+    "topic": "Iterative Waterfall",
+    "priority": 2,
+    "question": "What is a characteristic of iterative waterfall compared with strict waterfall?",
+    "choices": [
+      "Feedback can return work to earlier phases",
+      "Testing is never performed",
+      "Requirements are never documented",
+      "Development must occur in one day"
+    ],
+    "answer": 0,
+    "explanation": "Iterative waterfall permits revisiting earlier phases for correction."
+  },
+  {
+    "id": 50,
+    "subject": "SDLC",
+    "topic": "Agile",
+    "priority": 2,
+    "question": "Which value appears in the Agile Manifesto?",
+    "choices": [
+      "Responding to change over following a plan",
+      "Processes over individuals",
+      "Contract negotiation over customer collaboration",
+      "Comprehensive documentation over working software"
+    ],
+    "answer": 0,
+    "explanation": "Agile values adapting to change while still recognizing the value of planning."
+  },
+  {
+    "id": 51,
+    "subject": "SDLC",
+    "topic": "Scrum",
+    "priority": 2,
+    "question": "Who is accountable for maximizing the value of the product resulting from the Scrum Team's work?",
+    "choices": [
+      "Product Owner",
+      "Scrum Master",
+      "Project sponsor always",
+      "Database administrator"
+    ],
+    "answer": 0,
+    "explanation": "The Product Owner is accountable for maximizing product value and effective Product Backlog management."
+  },
+  {
+    "id": 52,
+    "subject": "SDLC",
+    "topic": "Scrum",
+    "priority": 2,
+    "question": "What is the maximum duration of a Scrum Sprint under the Scrum Guide?",
+    "choices": [
+      "One month",
+      "Three months",
+      "Six months",
+      "One year"
+    ],
+    "answer": 0,
+    "explanation": "Sprints are fixed-length events of one month or less."
+  },
+  {
+    "id": 53,
+    "subject": "SDLC",
+    "topic": "Incremental",
+    "priority": 2,
+    "question": "What is a key advantage of incremental development?",
+    "choices": [
+      "Useful subsets of functionality can be delivered progressively",
+      "All functionality must be delivered only at the end",
+      "Feedback is forbidden",
+      "Testing becomes unnecessary"
+    ],
+    "answer": 0,
+    "explanation": "Increments deliver usable additions and allow feedback over time."
+  },
+  {
+    "id": 54,
+    "subject": "SDLC",
+    "topic": "Requirements",
+    "priority": 2,
+    "question": "Which example is a non-functional requirement?",
+    "choices": [
+      "95% of requests must complete within 200 ms",
+      "Users can create accounts",
+      "Students can submit assignments",
+      "Admins can export reports"
+    ],
+    "answer": 0,
+    "explanation": "Performance is a quality constraint; the other options describe functions."
+  },
+  {
+    "id": 55,
+    "subject": "SDLC",
+    "topic": "V-Model (supplementary)",
+    "priority": 1,
+    "question": "What does the V-Model emphasize?",
+    "choices": [
+      "Correspondence between development stages and test levels",
+      "Avoiding verification",
+      "Replacing testing with documentation",
+      "Unplanned releases only"
+    ],
+    "answer": 0,
+    "explanation": "The V-Model relates specification and design activities to corresponding verification and validation activities; this topic is supplementary."
+  },
+  {
+    "id": 56,
+    "subject": "Software Engineering",
+    "topic": "Introduction",
+    "priority": 1,
+    "question": "Which statement best describes software engineering?",
+    "choices": [
+      "A systematic, disciplined approach to software development and maintenance",
+      "Writing code without planning",
+      "Only designing hardware",
+      "Only using a particular programming language"
+    ],
+    "answer": 0,
+    "explanation": "Software engineering applies systematic methods to developing, operating and maintaining software."
+  },
+  {
+    "id": 57,
+    "subject": "Software Engineering",
+    "topic": "Ethics",
+    "priority": 1,
+    "question": "What should an engineer do when discovering a serious privacy risk?",
+    "choices": [
+      "Report and address it through appropriate responsible channels",
+      "Hide it to protect the release date",
+      "Publish private customer data",
+      "Ignore it if tests pass"
+    ],
+    "answer": 0,
+    "explanation": "Professional responsibility includes protecting users and addressing risks responsibly."
+  },
+  {
+    "id": 58,
+    "subject": "Software Engineering",
+    "topic": "Software Myths",
+    "priority": 1,
+    "question": "Which statement is a common software-management myth?",
+    "choices": [
+      "Adding people to a late project always makes it finish sooner",
+      "Communication overhead can increase with team size",
+      "Requirements can change",
+      "Testing can uncover defects"
+    ],
+    "answer": 0,
+    "explanation": "Adding staff can increase onboarding and coordination overhead; it does not guarantee faster delivery."
+  },
+  {
+    "id": 59,
+    "subject": "SDLC",
+    "topic": "Scrum",
+    "priority": 1,
+    "question": "Which Scrum event is used to inspect progress toward the Sprint Goal and adapt the Sprint Backlog?",
+    "choices": [
+      "Daily Scrum",
+      "Sprint Review",
+      "Sprint Retrospective",
+      "Product Backlog refinement"
+    ],
+    "answer": 0,
+    "explanation": "The Daily Scrum is a 15-minute event for Developers to inspect progress and adapt their plan."
+  },
+  {
+    "id": 60,
+    "subject": "SDLC",
+    "topic": "Scrum",
+    "priority": 1,
+    "question": "Which event focuses on improving quality and effectiveness of the Scrum Team's work?",
+    "choices": [
+      "Sprint Retrospective",
+      "Sprint Review",
+      "Daily Scrum",
+      "Sprint Planning"
+    ],
+    "answer": 0,
+    "explanation": "The retrospective plans improvements to quality and effectiveness."
+  },
+  {
+    "id": 61,
+    "subject": "Software Engineering",
+    "topic": "Maintenance",
+    "priority": 1,
+    "question": "Correcting a defect after delivery is which maintenance type?",
+    "choices": [
+      "Corrective",
+      "Adaptive",
+      "Perfective",
+      "Preventive"
+    ],
+    "answer": 0,
+    "explanation": "Corrective maintenance fixes discovered faults."
+  },
+  {
+    "id": 62,
+    "subject": "Software Engineering",
+    "topic": "Requirements",
+    "priority": 1,
+    "question": "Which activity determines whether a requirement reflects stakeholder needs?",
+    "choices": [
+      "Requirements validation",
+      "Code compilation",
+      "Deployment",
+      "Version tagging"
+    ],
+    "answer": 0,
+    "explanation": "Validation checks that the requirements describe the right system."
+  },
+  {
+    "id": 63,
+    "subject": "SDLC",
+    "topic": "Scrum",
+    "priority": 1,
+    "question": "Which artifact is an ordered, evolving list of what is needed to improve the product?",
+    "choices": [
+      "Product Backlog",
+      "Sprint Goal",
+      "Definition of Done",
+      "Burn-down chart"
+    ],
+    "answer": 0,
+    "explanation": "The Product Backlog is an emergent, ordered list of product work."
+  },
+  {
+    "id": 64,
+    "subject": "Software Engineering",
+    "topic": "Software Myths",
+    "priority": 1,
+    "question": "Why is changing software not always easy even if it is flexible?",
+    "choices": [
+      "Changes can affect architecture, dependencies and existing tests",
+      "Software is physically impossible to change",
+      "Changes never need verification",
+      "Software has no dependencies"
+    ],
+    "answer": 0,
+    "explanation": "Changes can have ripple effects, so impact analysis and regression testing matter."
+  }
+]
