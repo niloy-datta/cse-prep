@@ -40,6 +40,13 @@ function QuestionCard({q,n,selected,reveal,locked,order,onSelect,read,stop,avail
  return <button type="button" key={a} disabled={locked} aria-pressed={a===selected} className={"option "+state} onClick={()=>{stop();onSelect(a);}}><span className="letter">{String.fromCharCode(65+i)}</span><span>{q.choices[a]}</span>{state==="correct"&&<span className="result">✓</span>}{state==="wrong"&&<span className="result">×</span>}</button>;
  })}</div>{reveal&&(answered||locked)&&<div className="explanation" role="status"><strong>{!answered?"Unanswered":selected===q.answer?"Correct!":"Correct answer: "+q.choices[q.answer]}</strong><p>{q.explanation}</p></div>}</article>;
 }
+type Theme="light"|"dark"|"system";
+function ThemePicker(){
+ const [theme,setTheme]=useState<Theme>("system");
+ useEffect(()=>{const t=document.documentElement.dataset.theme;setTheme(t==="light"||t==="dark"?t:"system");},[]);
+ function changeTheme(t:Theme){setTheme(t);document.documentElement.dataset.theme=t;try{localStorage.setItem("cse-prep-theme",t);}catch{}}
+ return <label className="theme-picker">Theme<select aria-label="Color theme" value={theme} onChange={e=>changeTheme(e.target.value as Theme)}><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></label>;
+}
 export default function Quiz(){
  const [prefs,setPrefs]=useState<Preferences>(defaults);const [position,setPosition]=useState(0);const audio=useSpeech();const stopAudio=audio.stop;
  const [progress,setProgress]=useState<Answers>({});const [ready,setReady]=useState(false);
@@ -60,7 +67,7 @@ export default function Quiz(){
  function navigate(delta:number){stopAudio();const next=Math.max(0,Math.min(index+delta,list.length-1));setPosition(next);const target=list[next];if(target)requestAnimationFrame(()=>document.getElementById("question-"+target.id)?.focus());}
  function change<K extends keyof Preferences>(key:K,value:Preferences[K]){stopAudio();setPrefs(p=>({...p,[key]:value}));}
  const read:Reader=text=>audio.speak(spoken(text),prefs);
- return <div className={(prefs.focus?"calm ":"")+(prefs.large?"large-text ":"")+(prefs.contrast?"contrast":"")}><a className="skip-link" href="#practice">Skip to practice</a><header className="topbar"><div className="brand"><span className="logo">C</span><span>CSE<span className="accent">Prep</span></span></div><span className="course">CSE 417 / SEDP</span></header><main>
+ return <div className={(prefs.focus?"calm ":"")+(prefs.large?"large-text ":"")+(prefs.contrast?"contrast":"")}><a className="skip-link" href="#practice">Skip to practice</a><header className="topbar"><div className="brand"><span className="logo">C</span><span>CSE<span className="accent">Prep</span></span></div><div className="topbar-actions"><span className="course">CSE 417 / SEDP</span><ThemePicker/></div></header><main>
  <section className="hero"><div className="eyebrow">ACADEMIC EXAM PREPARATION</div><h1>Study smarter.<br/><span className="accent">Practice what matters.</span></h1><p>Software Engineering &amp; Design Pattern — priority-ranked MCQs, clear explanations and exam-style mock tests.</p><div className="hero-actions"><button className="primary" onClick={()=>{setMode("practice");setSubject("");setPriority("3");setReview(false);setQuery("");}}>Start highest priority →</button><button onClick={startMock}>Take mock test</button></div></section>
  <section className="stats" aria-label="Progress statistics">{[[bank.length,"Questions"],[bank.filter(q=>q.priority===3).length,"Highest priority"],[attempted,"Practiced"],[accuracy+"%","Accuracy"]].map(([n,label])=><div className="stat" key={label}><strong>{n}</strong><span>{label}</span></div>)}</section>
  <section className="progress-panel"><div><strong>Study progress</strong><span>{attempted} / {bank.length} completed · {correct} correct · {wrong} incorrect</span></div><progress value={attempted} max={bank.length} aria-label="Study progress"/><button className="small" onClick={reset}>Reset</button></section>
