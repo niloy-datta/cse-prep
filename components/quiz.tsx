@@ -1,8 +1,15 @@
 "use client";
 import { useEffect, useMemo, useState, useRef, useCallback } from "react";
-import { bank, ordered, subjects, tiers, shuffle, mockBank, score, restore } from "../lib/questions";
+import { bank as originalBank, masterBank, tiers, shuffle, mockBank, score, restore } from "../lib/questions";
+import MasterNotes from "./master-notes";
+import Link from "next/link";
 import type { Question, Answers } from "../lib/questions";
 const STORAGE="cse-prep-sedp-v1";
+const MASTER_STORAGE="cse-prep-sedp-master-v1";
+const originalOrdered=[...originalBank].sort((a,b)=>b.priority-a.priority||a.id-b.id);
+const masterOrdered=[...masterBank].sort((a,b)=>b.priority-a.priority||a.id-b.id);
+const originalSubjects=[...new Set(originalBank.map(q=>q.subject))];
+const masterSubjects=[...new Set(masterBank.map(q=>q.subject))];
 type Mode="practice"|"mock";
 const PREFS="cse-prep-access-v2";
 type Preferences={focus:boolean;large:boolean;contrast:boolean;rate:number;voice:string;engine:"neural"|"system";neuralVoice:string};
@@ -38,7 +45,7 @@ function QuestionCard({q,n,selected,reveal,locked,order,onSelect,read,stop,avail
  return <article className="question"><div className="meta"><span className={"tier tier"+q.priority}>{tiers[q.priority]}</span><span>{q.subject} / {q.topic}</span><span className="qid">#{q.id}</span></div><h2 tabIndex={-1} id={"question-"+q.id}>{n}. {q.question}</h2>{available&&<div className="read-controls" aria-label="Read aloud controls"><button onClick={()=>read(q.question)}>🔊 Read question</button><button onClick={()=>read(q.question.replace(/[.!?]$/,"")+". "+optionsText)}>Read question & options</button><button onClick={stop}>Stop audio</button>{reveal&&(answered||locked)&&<button onClick={()=>read(feedbackText)}>Read explanation</button>}</div>}<div className="choices">{order.map((a,i)=>{
  const state=reveal&&(answered||locked)?a===q.answer?"correct":a===selected?"wrong":"":a===selected?"chosen":"";
  return <button type="button" key={a} disabled={locked} aria-pressed={a===selected} className={"option "+state} onClick={()=>{stop();onSelect(a);}}><span className="letter">{String.fromCharCode(65+i)}</span><span>{q.choices[a]}</span>{state==="correct"&&<span className="result">✓</span>}{state==="wrong"&&<span className="result">×</span>}</button>;
- })}</div>{reveal&&(answered||locked)&&<div className="explanation" role="status"><strong>{!answered?"Unanswered":selected===q.answer?"Correct!":"Correct answer: "+q.choices[q.answer]}</strong><p>{q.explanation}</p></div>}</article>;
+ })}</div>{reveal&&(answered||locked)&&<div className="explanation" role="status"><strong>{!answered?"Unanswered":selected===q.answer?"Correct!":"Correct answer: "+q.choices[q.answer]}</strong><p>{q.explanation}</p>{q.explanationBn&&<p lang="bn"><strong>সহজ বাংলা:</strong> {q.explanationBn}</p>}{q.memory&&<p className="memory-cue"><strong>Memory trick:</strong> {q.memory}</p>}</div>}</article>;
 }
 type Theme="light"|"dark"|"system";
 function ThemePicker(){
@@ -47,19 +54,20 @@ function ThemePicker(){
  function changeTheme(t:Theme){setTheme(t);document.documentElement.dataset.theme=t;try{localStorage.setItem("cse-prep-theme",t);}catch{}}
  return <label className="theme-picker">Theme<select aria-label="Color theme" value={theme} onChange={e=>changeTheme(e.target.value as Theme)}><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></label>;
 }
-export default function Quiz(){
+export default function Quiz({master=false}:{master?:boolean} = {}){
+ const bank=master?masterBank:originalBank;const ordered=master?masterOrdered:originalOrdered;const subjects=master?masterSubjects:originalSubjects;const storage=master?MASTER_STORAGE:STORAGE;
  const [prefs,setPrefs]=useState<Preferences>(defaults);const [position,setPosition]=useState(0);const audio=useSpeech();const stopAudio=audio.stop;
  const [progress,setProgress]=useState<Answers>({});const [ready,setReady]=useState(false);
  const [order,setOrder]=useState<Record<number,number[]>>({});
  const [mode,setMode]=useState<Mode>("practice");const [subject,setSubject]=useState("");const [priority,setPriority]=useState("");const [query,setQuery]=useState("");const [review,setReview]=useState(false);
  const [mock,setMock]=useState<Question[]>([]);const [answers,setAnswers]=useState<Answers>({});const [finished,setFinished]=useState(false);
- useEffect(()=>{try{setProgress(restore(localStorage.getItem(STORAGE)));setPrefs(readPrefs());}catch{}setOrder(Object.fromEntries(bank.map(q=>[q.id,shuffle([0,1,2,3])])));setReady(true);},[]);
- useEffect(()=>{if(ready){try{localStorage.setItem(STORAGE,JSON.stringify(progress));}catch{}}},[progress,ready]);
+ useEffect(()=>{try{setProgress(restore(localStorage.getItem(storage),bank));setPrefs(readPrefs());}catch{}setOrder(Object.fromEntries(bank.map(q=>[q.id,shuffle([0,1,2,3])])));setReady(true);},[bank,storage]);
+ useEffect(()=>{if(ready){try{localStorage.setItem(storage,JSON.stringify(progress));}catch{}}},[progress,ready,storage]);
  useEffect(()=>{if(ready){try{localStorage.setItem(PREFS,JSON.stringify(prefs));}catch{}}},[prefs,ready]);
  useEffect(()=>{setPosition(0);stopAudio();},[mode,subject,priority,query,review,prefs.focus,stopAudio]);
- const filtered=useMemo(()=>ordered.filter(q=>(!subject||q.subject===subject)&&(!priority||q.priority===Number(priority))&&(!query.trim()||(q.question+" "+q.topic+" "+q.subject).toLowerCase().includes(query.trim().toLowerCase()))&&(!review||(progress[q.id]!==undefined&&progress[q.id]!==q.answer))),[subject,priority,query,review,progress]);
+ const filtered=useMemo(()=>ordered.filter(q=>(!subject||q.subject===subject)&&(!priority||q.priority===Number(priority))&&(!query.trim()||(q.question+" "+q.topic+" "+q.subject+" "+(q.explanationBn||"")+" "+(q.memory||"")).toLowerCase().includes(query.trim().toLowerCase()))&&(!review||(progress[q.id]!==undefined&&progress[q.id]!==q.answer))),[subject,priority,query,review,progress]);
  const attempted=Object.keys(progress).length;const correct=score(bank,progress);const wrong=attempted-correct;const accuracy=attempted?Math.round(correct/attempted*100):0;
- function startMock(){stopAudio();setPosition(0);setMock(mockBank());setAnswers({});setFinished(false);setMode("mock");window.scrollTo({top:0,behavior:"smooth"});}
+ function startMock(){stopAudio();setPosition(0);setMock(mockBank(bank));setAnswers({});setFinished(false);setMode("mock");window.scrollTo({top:0,behavior:"smooth"});}
  function submit(){if(finished)return;stopAudio();setPosition(0);setFinished(true);setProgress(prev=>({...prev,...answers}));window.scrollTo({top:0,behavior:"smooth"});}
  function reset(){if(window.confirm("Reset saved practice progress?")){setProgress({});setReview(false);}}
  const list=mode==="practice"?filtered:mock;const active=mode==="practice"?progress:answers;
@@ -68,7 +76,8 @@ export default function Quiz(){
  function change<K extends keyof Preferences>(key:K,value:Preferences[K]){stopAudio();setPrefs(p=>({...p,[key]:value}));}
  const read:Reader=text=>audio.speak(spoken(text),prefs);
  return <div className={(prefs.focus?"calm ":"")+(prefs.large?"large-text ":"")+(prefs.contrast?"contrast":"")}><a className="skip-link" href="#practice">Skip to practice</a><header className="topbar"><div className="brand"><span className="logo">C</span><span>CSE<span className="accent">Prep</span></span></div><div className="topbar-actions"><span className="course">CSE 417 / SEDP</span><ThemePicker/></div></header><main>
- <section className="hero"><div className="eyebrow">ACADEMIC EXAM PREPARATION</div><h1>Study smarter.<br/><span className="accent">Practice what matters.</span></h1><p>Software Engineering &amp; Design Pattern — priority-ranked MCQs, clear explanations and exam-style mock tests.</p><div className="hero-actions"><button className="primary" onClick={()=>{setMode("practice");setSubject("");setPriority("3");setReview(false);setQuery("");}}>Start highest priority →</button><button onClick={startMock}>Take mock test</button></div></section>
+ <section className="hero"><div className="eyebrow">ACADEMIC EXAM PREPARATION</div><h1>{master?"SEDP Master Pack":"Study smarter."}<br/><span className="accent">{master?"100 exam-focused MCQs":"Practice what matters."}</span></h1><p>{master?"English MCQs, easy Bangla explanations, key notes and memory tricks.":"Software Engineering & Design Pattern — priority-ranked MCQs, clear explanations and exam-style mock tests."}</p><nav className="pack-nav" aria-label="Question packs"><Link className={!master?"pack-active":""} aria-current={!master?"page":undefined} href="/">Original 64</Link><Link className={master?"pack-active":""} aria-current={master?"page":undefined} href="/sedp-master">Master 100</Link>{master&&<a href="#key-notes">Key notes ↓</a>}</nav><div className="hero-actions"><button className="primary" onClick={()=>{setMode("practice");setSubject("");setPriority("3");setReview(false);setQuery("");}}>Start highest priority →</button><button onClick={startMock}>Take mock test</button></div></section>
+ {master&&<MasterNotes/>}
  <section className="stats" aria-label="Progress statistics">{[[bank.length,"Questions"],[bank.filter(q=>q.priority===3).length,"Highest priority"],[attempted,"Practiced"],[accuracy+"%","Accuracy"]].map(([n,label])=><div className="stat" key={label}><strong>{n}</strong><span>{label}</span></div>)}</section>
  <section className="progress-panel"><div><strong>Study progress</strong><span>{attempted} / {bank.length} completed · {correct} correct · {wrong} incorrect</span></div><progress value={attempted} max={bank.length} aria-label="Study progress"/><button className="small" onClick={reset}>Reset</button></section>
  <section className="access-panel" aria-labelledby="access-heading"><h2 id="access-heading">Listen &amp; focus</h2><p>Choose how you want to study. Audio is optional. Take as much time as you need.</p><div className="access-actions"><button aria-pressed={prefs.focus} onClick={()=>change("focus",!prefs.focus)}>Focus mode: {prefs.focus?"On":"Off"}</button><button aria-pressed={prefs.large} onClick={()=>change("large",!prefs.large)}>Large text: {prefs.large?"On":"Off"}</button><button aria-pressed={prefs.contrast} onClick={()=>change("contrast",!prefs.contrast)}>High contrast: {prefs.contrast?"On":"Off"}</button></div>{prefs.focus&&<p>One question at a time. Choose an answer, then press Next question.</p>}{audio.available&&<><div className="voice-settings"><label>Voice engine<select value={prefs.engine} onChange={e=>change("engine",e.target.value==="system"?"system":"neural")}><option value="neural">Natural AI voice (recommended)</option><option value="system" disabled={!audio.systemAvailable}>Device voice (fallback)</option></select></label>{prefs.engine==="neural"?<label>Natural English voice<select value={prefs.neuralVoice} onChange={e=>change("neuralVoice",e.target.value)}><option value="af_heart">Heart · warm American female</option><option value="af_bella">Bella · American female</option><option value="bf_emma">Emma · British female</option><option value="am_michael">Michael · American male</option></select></label>:<label>Device English voice<select value={audio.voices.some(v=>v.voiceURI===prefs.voice)?prefs.voice:""} onChange={e=>change("voice",e.target.value)}><option value="">Recommended device voice</option>{audio.voices.map(v=><option key={v.voiceURI} value={v.voiceURI}>{v.name} ({v.lang})</option>)}</select></label>}<label>Reading speed<select value={prefs.rate} onChange={e=>change("rate",Number(e.target.value))}><option value={0.65}>Very slow</option><option value={0.85}>Gentle</option><option value={1}>Natural pace (default)</option><option value={1.15}>Faster</option></select></label></div>{prefs.engine==="neural"&&<p className="summary">Natural AI speech runs on your device. The first use needs a model download and may take longer; repeated audio is cached during this session.</p>}<div className="access-actions"><button onClick={()=>read("Welcome to C S E Prep. Read or listen to a question. Choose one answer. You can repeat the audio whenever you want.")}>Preview voice</button><button onClick={stopAudio}>Stop audio</button></div></>}<p role="status" className="speech-status">{audio.status}</p></section>
@@ -79,5 +88,5 @@ export default function Quiz(){
  {visible.map((q,i)=><QuestionCard key={mode+"-"+q.id} q={q} n={prefs.focus?index+1:i+1} read={read} stop={stopAudio} available={audio.available} selected={active[q.id]} reveal={mode==="practice"||finished} locked={mode==="mock"&&finished} order={order[q.id]||[0,1,2,3]} onSelect={a=>mode==="practice"?setProgress(v=>({...v,[q.id]:a})):setAnswers(v=>({...v,[q.id]:a}))}/>)}
  {prefs.focus&&list.length>0&&<div className="focus-nav"><button disabled={index===0} onClick={()=>navigate(-1)}>Previous question</button><button disabled={index===list.length-1} onClick={()=>navigate(1)}>Next question</button></div>}
  {mode==="mock"&&!finished&&<button className="primary submit" onClick={submit}>Submit mock exam</button>}</div>
- <footer>Priority is syllabus-based, not a measured exam probability. Progress is stored locally in this browser.</footer></main></div>;
+ <footer>Priority is syllabus-based, not a measured exam probability. Progress is stored locally and separately for each pack. {master&&"Read-aloud remains English; Bangla explanations are available as text."}</footer></main></div>;
 }
