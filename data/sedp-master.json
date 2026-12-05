@@ -1,0 +1,1702 @@
+[
+  {
+    "id": 101,
+    "subject": "SOLID & OOP",
+    "topic": "SRP",
+    "priority": 2,
+    "question": "What does S in SOLID stand for?",
+    "choices": [
+      "Single Responsibility Principle",
+      "Software Responsibility Principle",
+      "System Reliability Principle",
+      "Single Reusability Principle"
+    ],
+    "answer": 0,
+    "explanation": "Single Responsibility Principle. Identify the defining concept in the question.",
+    "explanationBn": "একটি class-এর নির্দিষ্ট দায়িত্ব থাকে।",
+    "memory": "S = Single"
+  },
+  {
+    "id": 102,
+    "subject": "SOLID & OOP",
+    "topic": "SRP",
+    "priority": 3,
+    "question": "According to SRP, a class should have what?",
+    "choices": [
+      "One method",
+      "One reason to change",
+      "One object",
+      "One constructor"
+    ],
+    "answer": 1,
+    "explanation": "One reason to change. Identify the defining concept in the question.",
+    "explanationBn": "একটি পরিবর্তনের কারণ; একটিমাত্র method নয়।",
+    "memory": "One reason, not one method"
+  },
+  {
+    "id": 103,
+    "subject": "SOLID & OOP",
+    "topic": "SRP",
+    "priority": 3,
+    "question": "StudentManager saves records, generates reports and sends emails. Which principle is violated?",
+    "choices": [
+      "OCP",
+      "DIP",
+      "SRP",
+      "LSP"
+    ],
+    "answer": 2,
+    "explanation": "SRP. Identify the defining concept in the question.",
+    "explanationBn": "আলাদা তিনটি দায়িত্ব এক class-এ রাখা হয়েছে।",
+    "memory": "এক কাজ এক class"
+  },
+  {
+    "id": 104,
+    "subject": "SOLID & OOP",
+    "topic": "OCP",
+    "priority": 2,
+    "question": "Which principle promotes extension without modification?",
+    "choices": [
+      "ISP",
+      "LSP",
+      "SRP",
+      "OCP"
+    ],
+    "answer": 3,
+    "explanation": "OCP. Identify the defining concept in the question.",
+    "explanationBn": "নতুন feature যোগ করতে পুরোনো স্থিতিশীল code বদলাতে হবে না।",
+    "memory": "Open add, closed edit"
+  },
+  {
+    "id": 105,
+    "subject": "SOLID & OOP",
+    "topic": "OCP",
+    "priority": 3,
+    "question": "Adding every new payment method requires editing existing payment logic. Which principle is violated?",
+    "choices": [
+      "OCP",
+      "DIP",
+      "ISP",
+      "LSP"
+    ],
+    "answer": 0,
+    "explanation": "OCP. Identify the defining concept in the question.",
+    "explanationBn": "নতুন payment implementation আলাদা করে যোগ করা উচিত।",
+    "memory": "Add, don't edit"
+  },
+  {
+    "id": 106,
+    "subject": "SOLID & OOP",
+    "topic": "OCP",
+    "priority": 3,
+    "question": "Which mechanism commonly helps achieve OCP?",
+    "choices": [
+      "Global variables",
+      "Polymorphism",
+      "Code duplication",
+      "Hardcoding"
+    ],
+    "answer": 1,
+    "explanation": "Polymorphism. Identify the defining concept in the question.",
+    "explanationBn": "এক interface-এর নতুন implementation যোগ করা যায়।",
+    "memory": "One interface, many forms"
+  },
+  {
+    "id": 107,
+    "subject": "SOLID & OOP",
+    "topic": "LSP",
+    "priority": 2,
+    "question": "Which principle requires subtypes to preserve base-type behavior?",
+    "choices": [
+      "SRP",
+      "ISP",
+      "LSP",
+      "OCP"
+    ],
+    "answer": 2,
+    "explanation": "LSP. Identify the defining concept in the question.",
+    "explanationBn": "Parent-এর জায়গায় child দিলেও expected behavior ঠিক থাকতে হবে।",
+    "memory": "Replace without breaking"
+  },
+  {
+    "id": 108,
+    "subject": "SOLID & OOP",
+    "topic": "LSP",
+    "priority": 3,
+    "question": "Bird promises flight, but Penguin throws an exception in fly(). Which principle is violated?",
+    "choices": [
+      "OCP",
+      "DIP",
+      "SRP",
+      "LSP"
+    ],
+    "answer": 3,
+    "explanation": "LSP. Identify the defining concept in the question.",
+    "explanationBn": "Penguin base class-এর behavioral contract পূরণ করে না।",
+    "memory": "Child must keep promise"
+  },
+  {
+    "id": 109,
+    "subject": "SOLID & OOP",
+    "topic": "LSP",
+    "priority": 3,
+    "question": "LSP primarily concerns what?",
+    "choices": [
+      "Behavioral substitutability",
+      "Database normalization",
+      "Interface size",
+      "Object creation"
+    ],
+    "answer": 0,
+    "explanation": "Behavioral substitutability. Identify the defining concept in the question.",
+    "explanationBn": "এক subtype অন্য base type-এর স্থানে ব্যবহারযোগ্য হতে হবে।",
+    "memory": "Substitute safely"
+  },
+  {
+    "id": 110,
+    "subject": "SOLID & OOP",
+    "topic": "ISP",
+    "priority": 2,
+    "question": "Which principle prevents clients depending on unused interface methods?",
+    "choices": [
+      "SRP",
+      "ISP",
+      "DIP",
+      "LSP"
+    ],
+    "answer": 1,
+    "explanation": "ISP. Identify the defining concept in the question.",
+    "explanationBn": "অপ্রয়োজনীয় method ব্যবহার করতে বাধ্য করা যাবে না।",
+    "memory": "Small interfaces"
+  },
+  {
+    "id": 111,
+    "subject": "SOLID & OOP",
+    "topic": "ISP",
+    "priority": 3,
+    "question": "A printer must implement unsupported scan() and fax(). Which principle is violated?",
+    "choices": [
+      "OCP",
+      "LSP",
+      "ISP",
+      "DIP"
+    ],
+    "answer": 2,
+    "explanation": "ISP. Identify the defining concept in the question.",
+    "explanationBn": "Printer-এর জন্য print interface যথেষ্ট।",
+    "memory": "Print needs print only"
+  },
+  {
+    "id": 112,
+    "subject": "SOLID & OOP",
+    "topic": "ISP",
+    "priority": 3,
+    "question": "What is the best solution for an oversized Machine interface?",
+    "choices": [
+      "Make all methods static",
+      "Use one arbitrary method",
+      "Remove every interface",
+      "Split into focused interfaces"
+    ],
+    "answer": 3,
+    "explanation": "Split into focused interfaces. Identify the defining concept in the question.",
+    "explanationBn": "Printable, Scannable, Faxable আলাদা করা যায়।",
+    "memory": "Split by need"
+  },
+  {
+    "id": 113,
+    "subject": "SOLID & OOP",
+    "topic": "DIP",
+    "priority": 2,
+    "question": "DIP recommends that high-level modules depend on what?",
+    "choices": [
+      "Abstractions",
+      "Concrete classes",
+      "Global variables",
+      "Database tables"
+    ],
+    "answer": 0,
+    "explanation": "Abstractions. Identify the defining concept in the question.",
+    "explanationBn": "High-level ও low-level code abstraction-এর ওপর নির্ভর করবে।",
+    "memory": "Interface, not concrete"
+  },
+  {
+    "id": 114,
+    "subject": "SOLID & OOP",
+    "topic": "DIP",
+    "priority": 3,
+    "question": "PaymentService directly constructs a provider and cannot easily replace it. Which principle is most relevant?",
+    "choices": [
+      "SRP",
+      "DIP",
+      "ISP",
+      "LSP"
+    ],
+    "answer": 1,
+    "explanation": "DIP. Identify the defining concept in the question.",
+    "explanationBn": "Provider-এর abstraction ব্যবহার করলে dependency বদলানো যায়।",
+    "memory": "Depend on contract"
+  },
+  {
+    "id": 115,
+    "subject": "SOLID & OOP",
+    "topic": "DIP",
+    "priority": 3,
+    "question": "Which technique commonly supports DIP?",
+    "choices": [
+      "Method overloading",
+      "Static variables",
+      "Dependency Injection",
+      "Recursion"
+    ],
+    "answer": 2,
+    "explanation": "Dependency Injection. Identify the defining concept in the question.",
+    "explanationBn": "Dependency বাইরে থেকে constructor বা অন্য উপায়ে দেওয়া যায়।",
+    "memory": "Inject, don't hardcode"
+  },
+  {
+    "id": 116,
+    "subject": "SOLID & OOP",
+    "topic": "Cohesion and coupling",
+    "priority": 2,
+    "question": "Good software design generally has what?",
+    "choices": [
+      "Low cohesion and high coupling",
+      "Low cohesion and low coupling",
+      "High cohesion and high coupling",
+      "High cohesion and low coupling"
+    ],
+    "answer": 3,
+    "explanation": "High cohesion and low coupling. Identify the defining concept in the question.",
+    "explanationBn": "নিজের কাজগুলো সম্পর্কিত, অন্য module-এর ওপর নির্ভরতা কম।",
+    "memory": "High inside, low outside"
+  },
+  {
+    "id": 117,
+    "subject": "SOLID & OOP",
+    "topic": "Encapsulation",
+    "priority": 3,
+    "question": "Which OOP concept hides internal data and controls access?",
+    "choices": [
+      "Encapsulation",
+      "Inheritance",
+      "Polymorphism",
+      "Overloading"
+    ],
+    "answer": 0,
+    "explanation": "Encapsulation. Identify the defining concept in the question.",
+    "explanationBn": "Private data-তে controlled access দেওয়া হয়।",
+    "memory": "Capsule protects data"
+  },
+  {
+    "id": 118,
+    "subject": "SOLID & OOP",
+    "topic": "Abstraction",
+    "priority": 3,
+    "question": "Which OOP concept exposes essential behavior while hiding implementation?",
+    "choices": [
+      "Inheritance",
+      "Abstraction",
+      "Composition",
+      "Association"
+    ],
+    "answer": 1,
+    "explanation": "Abstraction. Identify the defining concept in the question.",
+    "explanationBn": "কী করে দেখায়, কীভাবে করে লুকায়।",
+    "memory": "What not how"
+  },
+  {
+    "id": 119,
+    "subject": "SOLID & OOP",
+    "topic": "Polymorphism",
+    "priority": 2,
+    "question": "Runtime method overriding is an example of what?",
+    "choices": [
+      "Encapsulation",
+      "Aggregation",
+      "Polymorphism",
+      "Compilation"
+    ],
+    "answer": 2,
+    "explanation": "Polymorphism. Identify the defining concept in the question.",
+    "explanationBn": "এক method call-এর behavior actual object type অনুযায়ী বদলায়।",
+    "memory": "Many forms"
+  },
+  {
+    "id": 120,
+    "subject": "SOLID & OOP",
+    "topic": "Interfaces",
+    "priority": 3,
+    "question": "Which Java keyword connects a class to an interface?",
+    "choices": [
+      "extends",
+      "inherits",
+      "interface",
+      "implements"
+    ],
+    "answer": 3,
+    "explanation": "implements. Identify the defining concept in the question.",
+    "explanationBn": "Class interface-এর contract implements করে।",
+    "memory": "Class implements interface"
+  },
+  {
+    "id": 121,
+    "subject": "Design Patterns",
+    "topic": "Categories",
+    "priority": 3,
+    "question": "How many classical GoF patterns exist?",
+    "choices": [
+      "23",
+      "21",
+      "24",
+      "25"
+    ],
+    "answer": 0,
+    "explanation": "23. Identify the defining concept in the question.",
+    "explanationBn": "মূল GoF বইতে ৫ creational, ৭ structural, ১১ behavioral।",
+    "memory": "5+7+11=23"
+  },
+  {
+    "id": 122,
+    "subject": "Design Patterns",
+    "topic": "Categories",
+    "priority": 2,
+    "question": "What are the three GoF pattern categories?",
+    "choices": [
+      "Functional, Logical, Physical",
+      "Creational, Structural, Behavioral",
+      "Static, Dynamic, Hybrid",
+      "Public, Private, Protected"
+    ],
+    "answer": 1,
+    "explanation": "Creational, Structural, Behavioral. Identify the defining concept in the question.",
+    "explanationBn": "Object তৈরি, গঠন ও আচরণ অনুযায়ী pattern ভাগ করা হয়।",
+    "memory": "CSB"
+  },
+  {
+    "id": 123,
+    "subject": "Design Patterns",
+    "topic": "Categories",
+    "priority": 3,
+    "question": "How many GoF creational patterns exist?",
+    "choices": [
+      "7",
+      "11",
+      "5",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "5. Identify the defining concept in the question.",
+    "explanationBn": "Creational category-তে ৫টি pattern।",
+    "memory": "Create five"
+  },
+  {
+    "id": 124,
+    "subject": "Design Patterns",
+    "topic": "Categories",
+    "priority": 3,
+    "question": "How many GoF structural patterns exist?",
+    "choices": [
+      "5",
+      "11",
+      "9",
+      "7"
+    ],
+    "answer": 3,
+    "explanation": "7. Identify the defining concept in the question.",
+    "explanationBn": "Structural category-তে ৭টি pattern।",
+    "memory": "Structure seven"
+  },
+  {
+    "id": 125,
+    "subject": "Design Patterns",
+    "topic": "Categories",
+    "priority": 2,
+    "question": "How many GoF behavioral patterns exist?",
+    "choices": [
+      "11",
+      "7",
+      "5",
+      "13"
+    ],
+    "answer": 0,
+    "explanation": "11. Identify the defining concept in the question.",
+    "explanationBn": "Behavioral category-তে ১১টি pattern।",
+    "memory": "Behavior eleven"
+  },
+  {
+    "id": 126,
+    "subject": "Design Patterns",
+    "topic": "Categories",
+    "priority": 3,
+    "question": "Which category focuses on object creation?",
+    "choices": [
+      "Structural",
+      "Creational",
+      "Behavioral",
+      "Architectural"
+    ],
+    "answer": 1,
+    "explanation": "Creational. Identify the defining concept in the question.",
+    "explanationBn": "Object তৈরির পদ্ধতি নিয়ন্ত্রণ করে।",
+    "memory": "Create = Creational"
+  },
+  {
+    "id": 127,
+    "subject": "Design Patterns",
+    "topic": "Singleton",
+    "priority": 3,
+    "question": "Which pattern restricts a class to one instance?",
+    "choices": [
+      "Decorator",
+      "Factory Method",
+      "Singleton",
+      "Strategy"
+    ],
+    "answer": 2,
+    "explanation": "Singleton. Identify the defining concept in the question.",
+    "explanationBn": "একটি shared instance পাওয়া যায়।",
+    "memory": "Single = one"
+  },
+  {
+    "id": 128,
+    "subject": "Design Patterns",
+    "topic": "Singleton",
+    "priority": 2,
+    "question": "Which access modifier is typically used for a Singleton constructor?",
+    "choices": [
+      "public",
+      "protected",
+      "default",
+      "private"
+    ],
+    "answer": 3,
+    "explanation": "private. Identify the defining concept in the question.",
+    "explanationBn": "বাইরের code সরাসরি constructor call করতে পারে না।",
+    "memory": "Private constructor"
+  },
+  {
+    "id": 129,
+    "subject": "Design Patterns",
+    "topic": "Singleton",
+    "priority": 3,
+    "question": "Which method commonly provides access to a Singleton?",
+    "choices": [
+      "getInstance()",
+      "createAll()",
+      "destroy()",
+      "clone()"
+    ],
+    "answer": 0,
+    "explanation": "getInstance(). Identify the defining concept in the question.",
+    "explanationBn": "একই instance ফেরত দেয়।",
+    "memory": "Get the one"
+  },
+  {
+    "id": 130,
+    "subject": "Design Patterns",
+    "topic": "Singleton",
+    "priority": 3,
+    "question": "Which keyword is needed for the shared instance field in Java double-checked locking?",
+    "choices": [
+      "final",
+      "volatile",
+      "abstract",
+      "transient"
+    ],
+    "answer": 1,
+    "explanation": "volatile. Identify the defining concept in the question.",
+    "explanationBn": "volatile নিরাপদ publication এবং visibility নিশ্চিত করতে সাহায্য করে।",
+    "memory": "DCL = volatile + synchronized"
+  },
+  {
+    "id": 131,
+    "subject": "Design Patterns",
+    "topic": "Singleton",
+    "priority": 2,
+    "question": "Which mechanism provides mutual exclusion in double-checked locking?",
+    "choices": [
+      "extends",
+      "implements",
+      "synchronized",
+      "volatile alone"
+    ],
+    "answer": 2,
+    "explanation": "synchronized. Identify the defining concept in the question.",
+    "explanationBn": "এক সময়ে একটি thread critical section-এ ঢোকে।",
+    "memory": "Lock = synchronized"
+  },
+  {
+    "id": 132,
+    "subject": "Design Patterns",
+    "topic": "Singleton",
+    "priority": 3,
+    "question": "Three threads request a correctly implemented Singleton in one class loader. How many instances are created?",
+    "choices": [
+      "2",
+      "3",
+      "0",
+      "1"
+    ],
+    "answer": 3,
+    "explanation": "1. Identify the defining concept in the question.",
+    "explanationBn": "Thread-safe implementation একই instance দেয়।",
+    "memory": "Three callers, one object"
+  },
+  {
+    "id": 133,
+    "subject": "Design Patterns",
+    "topic": "Singleton",
+    "priority": 3,
+    "question": "What is lazy initialization?",
+    "choices": [
+      "Create an object when first needed",
+      "Create every object immediately",
+      "Delete unused objects",
+      "Create multiple objects"
+    ],
+    "answer": 0,
+    "explanation": "Create an object when first needed. Identify the defining concept in the question.",
+    "explanationBn": "প্রথম প্রয়োজনের সময় object তৈরি হয়।",
+    "memory": "Need first, create then"
+  },
+  {
+    "id": 134,
+    "subject": "Design Patterns",
+    "topic": "Singleton",
+    "priority": 2,
+    "question": "What is a drawback of excessive Singleton usage?",
+    "choices": [
+      "No constructors",
+      "Hidden global dependencies",
+      "No object creation",
+      "Guaranteed memory leaks"
+    ],
+    "answer": 1,
+    "explanation": "Hidden global dependencies. Identify the defining concept in the question.",
+    "explanationBn": "Shared global state testing ও isolation কঠিন করতে পারে।",
+    "memory": "Global state costs"
+  },
+  {
+    "id": 135,
+    "subject": "Design Patterns",
+    "topic": "Factory Method",
+    "priority": 3,
+    "question": "Which pattern delegates concrete product creation decisions to subclasses?",
+    "choices": [
+      "Strategy",
+      "Decorator",
+      "Factory Method",
+      "Singleton"
+    ],
+    "answer": 2,
+    "explanation": "Factory Method. Identify the defining concept in the question.",
+    "explanationBn": "Subclass নির্ধারণ করে কোন product তৈরি হবে।",
+    "memory": "Factory chooses product"
+  },
+  {
+    "id": 136,
+    "subject": "Design Patterns",
+    "topic": "Factory Method",
+    "priority": 3,
+    "question": "Factory Method belongs to which category?",
+    "choices": [
+      "Structural",
+      "Behavioral",
+      "Concurrency",
+      "Creational"
+    ],
+    "answer": 3,
+    "explanation": "Creational. Identify the defining concept in the question.",
+    "explanationBn": "এটি object creation নিয়ন্ত্রণ করে।",
+    "memory": "Factory creates"
+  },
+  {
+    "id": 137,
+    "subject": "Design Patterns",
+    "topic": "Factory Method",
+    "priority": 2,
+    "question": "What is a primary advantage of Factory Method?",
+    "choices": [
+      "Reduces coupling to concrete products",
+      "Eliminates all interfaces",
+      "Prevents all inheritance",
+      "Guarantees one instance"
+    ],
+    "answer": 0,
+    "explanation": "Reduces coupling to concrete products. Identify the defining concept in the question.",
+    "explanationBn": "Client concrete product-এর বদলে abstraction ব্যবহার করতে পারে।",
+    "memory": "Create without hardcoding"
+  },
+  {
+    "id": 138,
+    "subject": "Design Patterns",
+    "topic": "Builder",
+    "priority": 3,
+    "question": "Which pattern constructs complex objects step by step?",
+    "choices": [
+      "Singleton",
+      "Builder",
+      "Strategy",
+      "Decorator"
+    ],
+    "answer": 1,
+    "explanation": "Builder. Identify the defining concept in the question.",
+    "explanationBn": "একাধিক optional part ধাপে ধাপে set করা হয়।",
+    "memory": "Build in steps"
+  },
+  {
+    "id": 139,
+    "subject": "Design Patterns",
+    "topic": "Builder",
+    "priority": 3,
+    "question": "Which pattern suits a computer with many optional configurations?",
+    "choices": [
+      "Observer",
+      "Strategy",
+      "Builder",
+      "Singleton"
+    ],
+    "answer": 2,
+    "explanation": "Builder. Identify the defining concept in the question.",
+    "explanationBn": "RAM, CPU, storage আলাদা configuration হতে পারে।",
+    "memory": "PC parts build"
+  },
+  {
+    "id": 140,
+    "subject": "Design Patterns",
+    "topic": "Builder",
+    "priority": 2,
+    "question": "Which method commonly returns the finished object in a fluent Builder?",
+    "choices": [
+      "run()",
+      "execute()",
+      "getInstance()",
+      "build()"
+    ],
+    "answer": 3,
+    "explanation": "build(). Identify the defining concept in the question.",
+    "explanationBn": "সব configuration শেষ হলে final object পাওয়া যায়।",
+    "memory": "Build finishes"
+  },
+  {
+    "id": 141,
+    "subject": "Design Patterns",
+    "topic": "Decorator",
+    "priority": 3,
+    "question": "Which pattern adds responsibilities dynamically by wrapping objects?",
+    "choices": [
+      "Decorator",
+      "Factory Method",
+      "Singleton",
+      "Strategy"
+    ],
+    "answer": 0,
+    "explanation": "Decorator. Identify the defining concept in the question.",
+    "explanationBn": "Original object wrap করে অতিরিক্ত কাজ যোগ করা হয়।",
+    "memory": "Wrap and add"
+  },
+  {
+    "id": 142,
+    "subject": "Design Patterns",
+    "topic": "Decorator",
+    "priority": 3,
+    "question": "Decorator belongs to which category?",
+    "choices": [
+      "Creational",
+      "Structural",
+      "Behavioral",
+      "Functional"
+    ],
+    "answer": 1,
+    "explanation": "Structural. Identify the defining concept in the question.",
+    "explanationBn": "Object composition ও structure নিয়ে কাজ করে।",
+    "memory": "Decorator wraps structure"
+  },
+  {
+    "id": 143,
+    "subject": "Design Patterns",
+    "topic": "Decorator",
+    "priority": 2,
+    "question": "Coffee costs 100, milk adds 20, chocolate adds 30. What is the total?",
+    "choices": [
+      "120",
+      "130",
+      "150",
+      "100"
+    ],
+    "answer": 2,
+    "explanation": "150. Identify the defining concept in the question.",
+    "explanationBn": "100 + 20 + 30 = 150।",
+    "memory": "Base + extras"
+  },
+  {
+    "id": 144,
+    "subject": "Design Patterns",
+    "topic": "Decorator",
+    "priority": 3,
+    "question": "Why should a decorator implement the same component interface?",
+    "choices": [
+      "Prevent wrapping",
+      "Disable polymorphism",
+      "Eliminate every method",
+      "Remain substitutable for the wrapped component"
+    ],
+    "answer": 3,
+    "explanation": "Remain substitutable for the wrapped component. Identify the defining concept in the question.",
+    "explanationBn": "Decorator-কে original component-এর জায়গায় ব্যবহার করা যায়।",
+    "memory": "Same contract, extra behavior"
+  },
+  {
+    "id": 145,
+    "subject": "Design Patterns",
+    "topic": "Strategy",
+    "priority": 3,
+    "question": "Which pattern encapsulates interchangeable algorithms?",
+    "choices": [
+      "Strategy",
+      "Builder",
+      "Factory Method",
+      "Singleton"
+    ],
+    "answer": 0,
+    "explanation": "Strategy. Identify the defining concept in the question.",
+    "explanationBn": "এক কাজের বিভিন্ন algorithm নির্বাচন করা যায়।",
+    "memory": "Same goal, different ways"
+  },
+  {
+    "id": 146,
+    "subject": "Design Patterns",
+    "topic": "Strategy",
+    "priority": 2,
+    "question": "Strategy belongs to which category?",
+    "choices": [
+      "Structural",
+      "Behavioral",
+      "Creational",
+      "Architectural"
+    ],
+    "answer": 1,
+    "explanation": "Behavioral. Identify the defining concept in the question.",
+    "explanationBn": "কাজের behavior পরিবর্তন করে।",
+    "memory": "Strategy changes behavior"
+  },
+  {
+    "id": 147,
+    "subject": "Design Patterns",
+    "topic": "Strategy",
+    "priority": 3,
+    "question": "A shipping service switches between air, sea and road algorithms. Which pattern fits?",
+    "choices": [
+      "Singleton",
+      "Builder",
+      "Strategy",
+      "Decorator"
+    ],
+    "answer": 2,
+    "explanation": "Strategy. Identify the defining concept in the question.",
+    "explanationBn": "একই shipping কাজের algorithm বদলানো হচ্ছে।",
+    "memory": "Ship by any route"
+  },
+  {
+    "id": 148,
+    "subject": "Design Patterns",
+    "topic": "Strategy",
+    "priority": 3,
+    "question": "In Strategy, which participant holds or uses the selected strategy?",
+    "choices": [
+      "Builder",
+      "Decorator",
+      "Product",
+      "Context"
+    ],
+    "answer": 3,
+    "explanation": "Context. Identify the defining concept in the question.",
+    "explanationBn": "Context নির্বাচিত strategy-কে কাজ delegate করে।",
+    "memory": "Context delegates"
+  },
+  {
+    "id": 149,
+    "subject": "Design Patterns",
+    "topic": "Decorator vs Strategy",
+    "priority": 2,
+    "question": "What distinguishes Decorator from Strategy?",
+    "choices": [
+      "Decorator adds responsibilities; Strategy exchanges algorithms",
+      "Both create single instances",
+      "Decorator deletes objects; Strategy creates them",
+      "Both are Creational"
+    ],
+    "answer": 0,
+    "explanation": "Decorator adds responsibilities; Strategy exchanges algorithms. Identify the defining concept in the question.",
+    "explanationBn": "একটি feature যোগ করে, অন্যটি কাজের পদ্ধতি বদলায়।",
+    "memory": "Add vs switch"
+  },
+  {
+    "id": 150,
+    "subject": "Design Patterns",
+    "topic": "Categories",
+    "priority": 3,
+    "question": "Which pair contains only creational patterns?",
+    "choices": [
+      "Strategy and Decorator",
+      "Singleton and Factory Method",
+      "Decorator and Builder",
+      "Strategy and Singleton"
+    ],
+    "answer": 1,
+    "explanation": "Singleton and Factory Method. Identify the defining concept in the question.",
+    "explanationBn": "Singleton, Factory Method ও Builder creational।",
+    "memory": "One, create, build"
+  },
+  {
+    "id": 151,
+    "subject": "UML",
+    "topic": "Introduction",
+    "priority": 3,
+    "question": "What does UML stand for?",
+    "choices": [
+      "Universal Modeling Language",
+      "Unified Machine Language",
+      "Unified Modeling Language",
+      "Universal Machine Logic"
+    ],
+    "answer": 2,
+    "explanation": "Unified Modeling Language. Identify the defining concept in the question.",
+    "explanationBn": "Software model করার standardized visual language।",
+    "memory": "Unified model"
+  },
+  {
+    "id": 152,
+    "subject": "UML",
+    "topic": "Introduction",
+    "priority": 2,
+    "question": "UML is primarily what?",
+    "choices": [
+      "Programming language",
+      "Database language",
+      "Compiler",
+      "Visual modeling language"
+    ],
+    "answer": 3,
+    "explanation": "Visual modeling language. Identify the defining concept in the question.",
+    "explanationBn": "UML diagram দিয়ে design বোঝানো হয়, code execute করা নয়।",
+    "memory": "Model, not code"
+  },
+  {
+    "id": 153,
+    "subject": "UML",
+    "topic": "Introduction",
+    "priority": 3,
+    "question": "Which organization maintains the UML specification?",
+    "choices": [
+      "OMG",
+      "IEEE alone",
+      "ISO alone",
+      "W3C"
+    ],
+    "answer": 0,
+    "explanation": "OMG. Identify the defining concept in the question.",
+    "explanationBn": "Object Management Group UML specification প্রকাশ করে।",
+    "memory": "OMG = Object Management Group"
+  },
+  {
+    "id": 154,
+    "subject": "UML",
+    "topic": "Diagram Types",
+    "priority": 3,
+    "question": "Which is a structural UML diagram?",
+    "choices": [
+      "Activity Diagram",
+      "Class Diagram",
+      "Sequence Diagram",
+      "Use Case Diagram"
+    ],
+    "answer": 1,
+    "explanation": "Class Diagram. Identify the defining concept in the question.",
+    "explanationBn": "Class diagram system-এর static structure দেখায়।",
+    "memory": "Structure = photo"
+  },
+  {
+    "id": 155,
+    "subject": "UML",
+    "topic": "Diagram Types",
+    "priority": 2,
+    "question": "Which is a behavioral UML diagram?",
+    "choices": [
+      "Deployment Diagram",
+      "Object Diagram",
+      "Activity Diagram",
+      "Component Diagram"
+    ],
+    "answer": 2,
+    "explanation": "Activity Diagram. Identify the defining concept in the question.",
+    "explanationBn": "Activity diagram dynamic workflow দেখায়।",
+    "memory": "Behavior = video"
+  },
+  {
+    "id": 156,
+    "subject": "UML",
+    "topic": "Use Case",
+    "priority": 3,
+    "question": "Which diagram represents actors and system functions?",
+    "choices": [
+      "Class",
+      "Deployment",
+      "Sequence",
+      "Use Case"
+    ],
+    "answer": 3,
+    "explanation": "Use Case. Identify the defining concept in the question.",
+    "explanationBn": "কে system-এ কী করতে পারে দেখায়।",
+    "memory": "WHO does WHAT"
+  },
+  {
+    "id": 157,
+    "subject": "UML",
+    "topic": "Use Case",
+    "priority": 3,
+    "question": "Which symbol normally represents an actor?",
+    "choices": [
+      "Stick figure",
+      "Diamond",
+      "Filled circle",
+      "Oval"
+    ],
+    "answer": 0,
+    "explanation": "Stick figure. Identify the defining concept in the question.",
+    "explanationBn": "Actor system-এর বাইরের role বোঝায়।",
+    "memory": "Actor = person symbol"
+  },
+  {
+    "id": 158,
+    "subject": "UML",
+    "topic": "Use Case",
+    "priority": 2,
+    "question": "Which shape represents a use case?",
+    "choices": [
+      "Triangle",
+      "Ellipse",
+      "Rectangle",
+      "Diamond"
+    ],
+    "answer": 1,
+    "explanation": "Ellipse. Identify the defining concept in the question.",
+    "explanationBn": "System functionality oval দিয়ে দেখানো হয়।",
+    "memory": "Use case = oval"
+  },
+  {
+    "id": 159,
+    "subject": "UML",
+    "topic": "Use Case",
+    "priority": 3,
+    "question": "What is the purpose of a system boundary?",
+    "choices": [
+      "Represent execution time",
+      "Represent inheritance",
+      "Define the modeled system scope",
+      "Represent a database"
+    ],
+    "answer": 2,
+    "explanation": "Define the modeled system scope. Identify the defining concept in the question.",
+    "explanationBn": "কোন functionality system-এর ভেতরে আছে বোঝায়।",
+    "memory": "Boundary = inside/outside"
+  },
+  {
+    "id": 160,
+    "subject": "UML",
+    "topic": "Use Case",
+    "priority": 3,
+    "question": "Which relationship inserts required reusable behavior?",
+    "choices": [
+      "Extend",
+      "Composition",
+      "Aggregation",
+      "Include"
+    ],
+    "answer": 3,
+    "explanation": "Include. Identify the defining concept in the question.",
+    "explanationBn": "Including use case অন্য use case-এর behavior ব্যবহার করে।",
+    "memory": "Include = required"
+  },
+  {
+    "id": 161,
+    "subject": "UML",
+    "topic": "Use Case",
+    "priority": 2,
+    "question": "Which relationship models conditional additional behavior?",
+    "choices": [
+      "Extend",
+      "Include",
+      "Realization",
+      "Composition"
+    ],
+    "answer": 0,
+    "explanation": "Extend. Identify the defining concept in the question.",
+    "explanationBn": "শর্ত পূরণ হলে base use case-এ বাড়তি behavior যোগ হয়।",
+    "memory": "Extend = extra"
+  },
+  {
+    "id": 162,
+    "subject": "UML",
+    "topic": "Use Case",
+    "priority": 3,
+    "question": "In an include relationship, the arrow points toward what?",
+    "choices": [
+      "Actor",
+      "Included use case",
+      "Including use case",
+      "System boundary"
+    ],
+    "answer": 1,
+    "explanation": "Included use case. Identify the defining concept in the question.",
+    "explanationBn": "Including থেকে included use case-এর দিকে dashed arrow।",
+    "memory": "Base → included"
+  },
+  {
+    "id": 163,
+    "subject": "UML",
+    "topic": "Use Case",
+    "priority": 3,
+    "question": "In an extend relationship, the arrow points toward what?",
+    "choices": [
+      "Extending use case",
+      "Actor",
+      "Extended base use case",
+      "Database"
+    ],
+    "answer": 2,
+    "explanation": "Extended base use case. Identify the defining concept in the question.",
+    "explanationBn": "Extension থেকে base use case-এর দিকে arrow।",
+    "memory": "Extra → base"
+  },
+  {
+    "id": 164,
+    "subject": "UML",
+    "topic": "Activity Diagram",
+    "priority": 2,
+    "question": "Which diagram best models a business workflow?",
+    "choices": [
+      "Sequence",
+      "Class",
+      "Deployment",
+      "Activity"
+    ],
+    "answer": 3,
+    "explanation": "Activity. Identify the defining concept in the question.",
+    "explanationBn": "কাজের ধাপ, decision ও parallel flow দেখায়।",
+    "memory": "HOW work flows"
+  },
+  {
+    "id": 165,
+    "subject": "UML",
+    "topic": "Activity Diagram",
+    "priority": 3,
+    "question": "What represents the initial node?",
+    "choices": [
+      "Filled black circle",
+      "Hollow diamond",
+      "Rectangle",
+      "Double arrow"
+    ],
+    "answer": 0,
+    "explanation": "Filled black circle. Identify the defining concept in the question.",
+    "explanationBn": "কালো পূর্ণ বৃত্ত দিয়ে শুরু বোঝায়।",
+    "memory": "Start = dot"
+  },
+  {
+    "id": 166,
+    "subject": "UML",
+    "topic": "Activity Diagram",
+    "priority": 3,
+    "question": "Which symbol commonly represents a decision node?",
+    "choices": [
+      "Ellipse",
+      "Diamond",
+      "Rectangle",
+      "Stick figure"
+    ],
+    "answer": 1,
+    "explanation": "Diamond. Identify the defining concept in the question.",
+    "explanationBn": "Guard condition অনুযায়ী outgoing path বাছাই হয়।",
+    "memory": "Diamond decides"
+  },
+  {
+    "id": 167,
+    "subject": "UML",
+    "topic": "Activity Diagram",
+    "priority": 2,
+    "question": "What is the purpose of a fork node?",
+    "choices": [
+      "Terminate all activities",
+      "Merge alternative paths",
+      "Split flow into concurrent flows",
+      "Create objects"
+    ],
+    "answer": 2,
+    "explanation": "Split flow into concurrent flows. Identify the defining concept in the question.",
+    "explanationBn": "একটি flow থেকে একাধিক parallel flow হয়।",
+    "memory": "Fork = one to many"
+  },
+  {
+    "id": 168,
+    "subject": "UML",
+    "topic": "Activity Diagram",
+    "priority": 3,
+    "question": "What is the purpose of a join node?",
+    "choices": [
+      "Create more activities",
+      "Choose an alternative path",
+      "Represent an actor",
+      "Synchronize concurrent flows"
+    ],
+    "answer": 3,
+    "explanation": "Synchronize concurrent flows. Identify the defining concept in the question.",
+    "explanationBn": "একাধিক parallel flow synchronize হয়।",
+    "memory": "Join = many to one"
+  },
+  {
+    "id": 169,
+    "subject": "UML",
+    "topic": "Activity Diagram",
+    "priority": 3,
+    "question": "Which symbol represents an activity final node?",
+    "choices": [
+      "Filled circle inside an outer circle",
+      "Single hollow circle",
+      "Diamond",
+      "Thick horizontal bar"
+    ],
+    "answer": 0,
+    "explanation": "Filled circle inside an outer circle. Identify the defining concept in the question.",
+    "explanationBn": "Bullseye symbol পুরো activity শেষ বোঝায়।",
+    "memory": "Finish = bullseye"
+  },
+  {
+    "id": 170,
+    "subject": "UML",
+    "topic": "Sequence Diagram",
+    "priority": 2,
+    "question": "Which diagram emphasizes messages in chronological order?",
+    "choices": [
+      "Use Case",
+      "Sequence",
+      "Class",
+      "Deployment"
+    ],
+    "answer": 1,
+    "explanation": "Sequence. Identify the defining concept in the question.",
+    "explanationBn": "Message কখন কোন order-এ যায় তা দেখায়।",
+    "memory": "WHEN messages"
+  },
+  {
+    "id": 171,
+    "subject": "UML",
+    "topic": "Sequence Diagram",
+    "priority": 3,
+    "question": "In a Sequence Diagram, time normally progresses how?",
+    "choices": [
+      "Right to left",
+      "Bottom to top",
+      "Top to bottom",
+      "Randomly"
+    ],
+    "answer": 2,
+    "explanation": "Top to bottom. Identify the defining concept in the question.",
+    "explanationBn": "উপরের message আগে, নিচের message পরে।",
+    "memory": "Time falls down"
+  },
+  {
+    "id": 172,
+    "subject": "UML",
+    "topic": "Sequence Diagram",
+    "priority": 3,
+    "question": "What does a lifeline represent?",
+    "choices": [
+      "Database table",
+      "Inheritance relationship",
+      "System boundary",
+      "A participant in an interaction"
+    ],
+    "answer": 3,
+    "explanation": "A participant in an interaction. Identify the defining concept in the question.",
+    "explanationBn": "Participant-এর interaction-এ অস্তিত্ব দেখায়।",
+    "memory": "Life of participant"
+  },
+  {
+    "id": 173,
+    "subject": "UML",
+    "topic": "Sequence Diagram",
+    "priority": 2,
+    "question": "Which notation generally represents a reply?",
+    "choices": [
+      "Dashed line with an open arrowhead",
+      "Solid line with filled diamond",
+      "Thick black bar",
+      "Hollow triangle"
+    ],
+    "answer": 0,
+    "explanation": "Dashed line with an open arrowhead. Identify the defining concept in the question.",
+    "explanationBn": "Reply message সাধারণত dashed arrow।",
+    "memory": "Reply = dashed"
+  },
+  {
+    "id": 174,
+    "subject": "UML",
+    "topic": "Sequence Diagram",
+    "priority": 3,
+    "question": "Which combined fragment represents alternative conditional paths?",
+    "choices": [
+      "loop",
+      "alt",
+      "opt",
+      "par"
+    ],
+    "answer": 1,
+    "explanation": "alt. Identify the defining concept in the question.",
+    "explanationBn": "alt দিয়ে if-else ধরনের branch বোঝায়।",
+    "memory": "alt = alternative"
+  },
+  {
+    "id": 175,
+    "subject": "UML",
+    "topic": "Class Diagram",
+    "priority": 3,
+    "question": "What are the three common class compartments?",
+    "choices": [
+      "Actor, Node, Activity",
+      "Input, Output, Actor",
+      "Name, Attributes, Operations",
+      "Start, Process, End"
+    ],
+    "answer": 2,
+    "explanation": "Name, Attributes, Operations. Identify the defining concept in the question.",
+    "explanationBn": "Class-এর নাম, data ও method থাকে।",
+    "memory": "NAM"
+  },
+  {
+    "id": 176,
+    "subject": "UML",
+    "topic": "Class Diagram",
+    "priority": 2,
+    "question": "Which visibility symbol represents a private member?",
+    "choices": [
+      "+",
+      "#",
+      "~",
+      "-"
+    ],
+    "answer": 3,
+    "explanation": "-. Identify the defining concept in the question.",
+    "explanationBn": "Minus private, plus public, hash protected, tilde package।",
+    "memory": "Minus = private"
+  },
+  {
+    "id": 177,
+    "subject": "UML",
+    "topic": "Class Diagram",
+    "priority": 3,
+    "question": "Which relationship uses a hollow diamond at the whole end?",
+    "choices": [
+      "Aggregation",
+      "Composition",
+      "Generalization",
+      "Dependency"
+    ],
+    "answer": 0,
+    "explanation": "Aggregation. Identify the defining concept in the question.",
+    "explanationBn": "Shared whole-part relationship; part স্বাধীনভাবে থাকতে পারে।",
+    "memory": "Hollow = shared"
+  },
+  {
+    "id": 178,
+    "subject": "UML",
+    "topic": "Class Diagram",
+    "priority": 3,
+    "question": "Which relationship uses a filled diamond at the whole end?",
+    "choices": [
+      "Association",
+      "Composition",
+      "Realization",
+      "Generalization"
+    ],
+    "answer": 1,
+    "explanation": "Composition. Identify the defining concept in the question.",
+    "explanationBn": "Strong whole-part ownership এবং lifecycle সম্পর্ক।",
+    "memory": "Filled = owned"
+  },
+  {
+    "id": 179,
+    "subject": "UML",
+    "topic": "Class Diagram",
+    "priority": 2,
+    "question": "Which relationship uses a solid line and hollow triangle toward the parent?",
+    "choices": [
+      "Aggregation",
+      "Dependency",
+      "Generalization",
+      "Composition"
+    ],
+    "answer": 2,
+    "explanation": "Generalization. Identify the defining concept in the question.",
+    "explanationBn": "Inheritance বা is-a সম্পর্ক।",
+    "memory": "Solid triangle = extends"
+  },
+  {
+    "id": 180,
+    "subject": "UML",
+    "topic": "Deployment Diagram",
+    "priority": 3,
+    "question": "Which diagram models artifacts deployed on computational nodes?",
+    "choices": [
+      "Use Case",
+      "Activity",
+      "Communication",
+      "Deployment"
+    ],
+    "answer": 3,
+    "explanation": "Deployment. Identify the defining concept in the question.",
+    "explanationBn": "Software কোন node বা device-এ চলে তা দেখায়।",
+    "memory": "WHERE software runs"
+  },
+  {
+    "id": 181,
+    "subject": "SDLC",
+    "topic": "Introduction",
+    "priority": 2,
+    "question": "What does SDLC stand for?",
+    "choices": [
+      "Software Development Life Cycle",
+      "System Design Logic Control",
+      "Software Database Life Cycle",
+      "System Development Language Compiler"
+    ],
+    "answer": 0,
+    "explanation": "Software Development Life Cycle. Match the term to its purpose.",
+    "explanationBn": "Software তৈরি ও maintenance-এর lifecycle।",
+    "memory": "Plan to maintain"
+  },
+  {
+    "id": 182,
+    "subject": "SDLC",
+    "topic": "Waterfall",
+    "priority": 2,
+    "question": "Which model follows primarily linear sequential phases?",
+    "choices": [
+      "Spiral",
+      "Waterfall",
+      "Agile",
+      "Prototyping"
+    ],
+    "answer": 1,
+    "explanation": "Waterfall. Match the term to its purpose.",
+    "explanationBn": "এক ধাপ শেষে পরের ধাপ।",
+    "memory": "Water flows down"
+  },
+  {
+    "id": 183,
+    "subject": "SDLC",
+    "topic": "Waterfall",
+    "priority": 2,
+    "question": "Which model is generally associated with clear stable requirements?",
+    "choices": [
+      "Spiral",
+      "Prototyping",
+      "Waterfall",
+      "Exploratory development"
+    ],
+    "answer": 2,
+    "explanation": "Waterfall. Match the term to its purpose.",
+    "explanationBn": "Requirements স্থির হলে sequential planning সহজ হয়।",
+    "memory": "Stable = Waterfall"
+  },
+  {
+    "id": 184,
+    "subject": "SDLC",
+    "topic": "Spiral",
+    "priority": 2,
+    "question": "Which process model emphasizes risk analysis?",
+    "choices": [
+      "Incremental",
+      "Waterfall",
+      "RAD",
+      "Spiral"
+    ],
+    "answer": 3,
+    "explanation": "Spiral. Match the term to its purpose.",
+    "explanationBn": "প্রতি cycle-এ risk evaluation গুরুত্বপূর্ণ।",
+    "memory": "Spiral = risk"
+  },
+  {
+    "id": 185,
+    "subject": "SDLC",
+    "topic": "Incremental",
+    "priority": 2,
+    "question": "Which model adds functionality in successive releases?",
+    "choices": [
+      "Incremental",
+      "Waterfall",
+      "V-Model",
+      "Big Bang"
+    ],
+    "answer": 0,
+    "explanation": "Incremental. Match the term to its purpose.",
+    "explanationBn": "Release-এ নতুন feature যোগ হয়।",
+    "memory": "Add features"
+  },
+  {
+    "id": 186,
+    "subject": "SDLC",
+    "topic": "Iterative",
+    "priority": 2,
+    "question": "Which model emphasizes repeated refinement?",
+    "choices": [
+      "Waterfall",
+      "Iterative",
+      "Big Bang",
+      "Pure sequential"
+    ],
+    "answer": 1,
+    "explanation": "Iterative. Match the term to its purpose.",
+    "explanationBn": "একই solution বারবার উন্নত করা হয়।",
+    "memory": "Improve repeatedly"
+  },
+  {
+    "id": 187,
+    "subject": "SDLC",
+    "topic": "Prototyping",
+    "priority": 2,
+    "question": "Which approach clarifies uncertain requirements using an early representation?",
+    "choices": [
+      "Waterfall",
+      "V-Model",
+      "Prototyping",
+      "Maintenance"
+    ],
+    "answer": 2,
+    "explanation": "Prototyping. Match the term to its purpose.",
+    "explanationBn": "আগে demo দেখিয়ে feedback নেওয়া হয়।",
+    "memory": "Prototype = demo"
+  },
+  {
+    "id": 188,
+    "subject": "SDLC",
+    "topic": "V-Model",
+    "priority": 2,
+    "question": "Which model associates development stages with corresponding testing activities?",
+    "choices": [
+      "Big Bang",
+      "RAD",
+      "Prototyping",
+      "V-Model"
+    ],
+    "answer": 3,
+    "explanation": "V-Model. Match the term to its purpose.",
+    "explanationBn": "Development-এর সঙ্গে testing level সম্পর্কিত থাকে।",
+    "memory": "V = verify and validate"
+  },
+  {
+    "id": 189,
+    "subject": "Agile & Scrum",
+    "topic": "Agile",
+    "priority": 2,
+    "question": "Agile development is particularly suitable for what?",
+    "choices": [
+      "Frequently changing requirements",
+      "Changes forbidden",
+      "No customer feedback",
+      "No testing"
+    ],
+    "answer": 0,
+    "explanation": "Frequently changing requirements. Match the term to its purpose.",
+    "explanationBn": "Feedback অনুযায়ী পরিবর্তন গ্রহণ করা হয়।",
+    "memory": "Agile = adapt"
+  },
+  {
+    "id": 190,
+    "subject": "Agile & Scrum",
+    "topic": "Agile",
+    "priority": 2,
+    "question": "Which Agile Manifesto value is correct?",
+    "choices": [
+      "Contracts over customer collaboration",
+      "Working software over comprehensive documentation",
+      "Plans over responding to change",
+      "Tools over people"
+    ],
+    "answer": 1,
+    "explanation": "Working software over comprehensive documentation. Match the term to its purpose.",
+    "explanationBn": "Documentation মূল্যবান হলেও working software-কে বেশি গুরুত্ব দেওয়া হয়।",
+    "memory": "Working software first"
+  },
+  {
+    "id": 191,
+    "subject": "Agile & Scrum",
+    "topic": "Scrum",
+    "priority": 2,
+    "question": "Who is accountable for maximizing product value?",
+    "choices": [
+      "Scrum Master",
+      "Project Manager",
+      "Product Owner",
+      "Stakeholder"
+    ],
+    "answer": 2,
+    "explanation": "Product Owner. Match the term to its purpose.",
+    "explanationBn": "Product Owner product value ও backlog management-এর জন্য accountable।",
+    "memory": "Owner = value"
+  },
+  {
+    "id": 192,
+    "subject": "Agile & Scrum",
+    "topic": "Scrum",
+    "priority": 2,
+    "question": "What is the maximum duration of a Scrum Sprint?",
+    "choices": [
+      "Three months",
+      "Two months",
+      "One year",
+      "One month"
+    ],
+    "answer": 3,
+    "explanation": "One month. Match the term to its purpose.",
+    "explanationBn": "Sprint এক মাস বা তার কম সময়ের fixed-length event।",
+    "memory": "Sprint ≤ month"
+  },
+  {
+    "id": 193,
+    "subject": "Agile & Scrum",
+    "topic": "Scrum",
+    "priority": 2,
+    "question": "How long is the Daily Scrum?",
+    "choices": [
+      "15 minutes",
+      "30 minutes",
+      "60 minutes",
+      "45 minutes"
+    ],
+    "answer": 0,
+    "explanation": "15 minutes. Match the term to its purpose.",
+    "explanationBn": "Developers-এর জন্য ১৫ মিনিটের event।",
+    "memory": "Daily = 15"
+  },
+  {
+    "id": 194,
+    "subject": "Agile & Scrum",
+    "topic": "Scrum",
+    "priority": 2,
+    "question": "Which Scrum event focuses on improving quality and effectiveness?",
+    "choices": [
+      "Sprint Planning",
+      "Sprint Retrospective",
+      "Sprint Review",
+      "Daily Scrum"
+    ],
+    "answer": 1,
+    "explanation": "Sprint Retrospective. Match the term to its purpose.",
+    "explanationBn": "Team কীভাবে কাজ আরও ভালো করবে তা আলোচনা করে।",
+    "memory": "Review product, retro process"
+  },
+  {
+    "id": 195,
+    "subject": "SRS & Testing",
+    "topic": "SRS",
+    "priority": 1,
+    "question": "What does SRS stand for?",
+    "choices": [
+      "Software Reliability System",
+      "System Requirement Service",
+      "Software Requirements Specification",
+      "Software Recovery Specification"
+    ],
+    "answer": 2,
+    "explanation": "Software Requirements Specification. Match the term to its purpose.",
+    "explanationBn": "Software-এর requirements ও constraints লিখিতভাবে বর্ণনা করে।",
+    "memory": "SRS = requirements"
+  },
+  {
+    "id": 196,
+    "subject": "SRS & Testing",
+    "topic": "Requirements",
+    "priority": 1,
+    "question": "Which is a functional requirement?",
+    "choices": [
+      "Response within two seconds",
+      "99.9% availability",
+      "Support 10000 concurrent users",
+      "User can reset a password"
+    ],
+    "answer": 3,
+    "explanation": "User can reset a password. Match the term to its purpose.",
+    "explanationBn": "System কী কাজ করবে তা functional requirement।",
+    "memory": "Functional = WHAT"
+  },
+  {
+    "id": 197,
+    "subject": "SRS & Testing",
+    "topic": "Requirements",
+    "priority": 1,
+    "question": "Which is a non-functional requirement?",
+    "choices": [
+      "Respond within two seconds",
+      "Generate invoices",
+      "Register a student",
+      "Submit an order"
+    ],
+    "answer": 0,
+    "explanation": "Respond within two seconds. Match the term to its purpose.",
+    "explanationBn": "এটি performance quality requirement।",
+    "memory": "Non-functional = HOW WELL"
+  },
+  {
+    "id": 198,
+    "subject": "SRS & Testing",
+    "topic": "Testing",
+    "priority": 1,
+    "question": "Which technique evaluates external behavior without knowing internal implementation?",
+    "choices": [
+      "White-box testing",
+      "Black-box testing",
+      "Path testing",
+      "Statement testing"
+    ],
+    "answer": 1,
+    "explanation": "Black-box testing. Match the term to its purpose.",
+    "explanationBn": "Input-output ও specification দিয়ে behavior পরীক্ষা হয়।",
+    "memory": "Black = outside"
+  },
+  {
+    "id": 199,
+    "subject": "SRS & Testing",
+    "topic": "Testing",
+    "priority": 1,
+    "question": "Which testing level examines individual components in isolation?",
+    "choices": [
+      "System testing",
+      "Acceptance testing",
+      "Unit testing",
+      "Integration testing"
+    ],
+    "answer": 2,
+    "explanation": "Unit testing. Match the term to its purpose.",
+    "explanationBn": "ছোট individual unit আলাদা করে পরীক্ষা হয়।",
+    "memory": "Unit = one piece"
+  },
+  {
+    "id": 200,
+    "subject": "SRS & Testing",
+    "topic": "Testing",
+    "priority": 1,
+    "question": "Which activity checks whether software satisfies intended user needs?",
+    "choices": [
+      "Verification",
+      "Compilation",
+      "Refactoring",
+      "Validation"
+    ],
+    "answer": 3,
+    "explanation": "Validation. Match the term to its purpose.",
+    "explanationBn": "User-এর আসল প্রয়োজন পূরণ হচ্ছে কি না যাচাই করা হয়।",
+    "memory": "Validation = right product"
+  }
+]

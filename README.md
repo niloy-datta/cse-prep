@@ -45,3 +45,7 @@ Priority labels reflect syllabus emphasis, not a measured exam probability. No c
 Kokoro-82M neural narration runs on the user's device in a dedicated Web Worker, with Heart, Bella, Emma and Michael English voices. The model is lazy-loaded from Hugging Face using the version-pinned kokoro-js 1.2.1 CDN module. First use requires downloading model/runtime assets and can be slow on low-powered devices; subsequent requests reuse the loaded model and up to 24 generated clips in memory. Speech speed is set at synthesis time. Device voice remains an explicitly selectable fallback. No separate paid TTS API or server-side synthesis is used. Browser inference and audio quality still require real-device validation.
 
 References: https://github.com/hexgrad/kokoro/tree/main/kokoro.js and https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX.
+
+## SEDP Master 100
+
+Open `/sedp-master` from the home page. The original 64 questions and saved answers remain unchanged. The new 100-question pack has independent browser-local progress, six subject groups, Bangla explanations and memory cues for every question, and collapsible bilingual chapter notes. The existing 20-question weighted mock, filters, focus mode, theme and English narration work with the selected pack. Bangla is text-only; the neural English voice is unchanged. The master pack is syllabus-based practice, not a prediction of actual exam questions.
